@@ -1,7 +1,7 @@
 # How do I use `terminal`?
-You only need the `<Shell>` and `<SpawnWrapper>` classes.
+You only need the `Shell` and `SpawnWrapper` classes.
 
-Create a `<Shell>` and pass the `Shell.object` or the `Shell.get` method call to `<SpawnWrapper>`.
+Create a `Shell` and pass the `Shell.object` or the `Shell.get` method call to `SpawnWrapper`.
 
 `> let shell = new Shell();`
 
@@ -34,11 +34,11 @@ Then call `spawn.tty` and pass the object defining the parameters to be passed t
 
 `> spawn.tty(object);`
 
-`spawn.tty` returns a `tty` object called `<ChildProcess>`.
+`spawn.tty` returns a `tty` object called `ChildProcess`.
 
-NOTE that If a relative path is required, you can pass the `__dirname` value to `<Shell>` when it's called.
+NOTE that If a relative path is required, you can pass the `__dirname` value to `Shell` when it's called.
 
-NOTE that the `path` value passed to a new `<Shell>` instance should ALWAYS be a `<String>` and NOT an `<Object>`.
+NOTE that the `path` value passed to a new `Shell` instance should ALWAYS be a `String` and NOT an `Object`.
 
 ```
 > let pathToCp = __dirname + '/../cp/main.py';
@@ -47,7 +47,7 @@ NOTE that the `path` value passed to a new `<Shell>` instance should ALWAYS be a
 // ...some more code...
 ```
 
-NOTE that If you want to modify the properties, you can do so after the `<SpawnWrapper>` instance has been created.
+NOTE that If you want to modify the properties, you can do so after the `SpawnWrapper` instance has been created.
 
 ```
 > let pathToCp = __dirname + '/../cp/main.py';
