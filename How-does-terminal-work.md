@@ -263,13 +263,118 @@ The only reason this object exists is to assist in determining the default `shel
 
 ## class MetaShell
 
+This object is a blueprint for the `Shell` class. `MetaShell` is a special meta class that helps automate the construction of metadata used to create a terminal instance.
+
 ### Parameters
+
+* base
+* source
 
 ### Object
 
+```
+class MetaShell extends Base {
+    constructor(base, ...source) {
+        super();
+        this.setBase(base, ...source);
+        this.setPath(base);
+        this.setCommand();
+    }
+
+    setBase(base, ...source) {
+        this.set({
+            'shell': base.shell,
+            'option': base.option,
+            'call': base.call
+        }, ...source);
+    }
+
+    setPath(base) {
+        function defaultPath() {
+            if ('win32' === process.platform) {
+                return `${process.env.USERPROFILE}\\.atom\\packages\\atom-python-run\\cp\\main.py`;
+            }
+            return `${process.env.HOME}/.atom/packages/atom-python-run/cp/main.py`;
+        }
+        this.set(this.get(), {
+            'script': (function(path) {
+                if (null == path) {
+                    path = defaultPath();
+                }
+                return path;
+            })(base.script)
+        });
+    }
+
+    setCommand() {
+        let object = this.get();
+        this.set(object, {
+            'command': function (args) {
+                let path = `${object.call} ${object.script}`;
+                for (let token of args) {
+                    path += ` ${token}`;
+                }
+                return `tell app "Terminal" to do script "${path}"`
+            }
+        });
+    }
+}
+```
+
 ### Usage
 
+```
+$ node
+> 
+> terminal = require('./terminal')
+{ Base: [Function: Base],
+  LinuxSessionWrapper: [Function: LinuxSessionWrapper],
+  MetaShell: [Function: MetaShell],
+  Shell: [Function: Shell],
+  Log: [Function: Log],
+  SpawnWrapper: [Function: SpawnWrapper] }
+> 
+> session = new terminal.LinuxSessionWrapper()
+LinuxSessionWrapper { object: { shell: 'gnome-terminal', option: '-x' } }
+> 
+> meta = new terminal.MetaShell(session.object, {'call': 'python'})
+MetaShell {
+  object: 
+   { shell: 'gnome-terminal',
+     option: '-x',
+     call: 'python',
+     script: '/home/th3ros/.atom/packages/atom-python-run/cp/main.py',
+     command: [Function: command] } }
+```
+
+It's important to note that this `meta.object` is useless on it's own. It is literally meta data that is used only by the `SpawnWrapper` class. This is explained best while summing everything up later on.
+
+While this object can be changed once instantiated by utilizing the `setBase()` method, it's typically best to pass any arguments to the `constructor` instead.
+
+The `MetaShell` object requires at least 3 key/value pairs. The other 2 are optional.
+
+All `MetaShell` objects have 5 properties:
+* `shell`     The terminal instance to be created
+* `option`    The terminal instance execution option
+* `call`      A REPL or Interpreter that executes 'script'
+* `script`    A program to execute given arguments within a 'shell'
+* `command`   The commands to be executed by 'script' (Mac OS X Only)
+
+`script` is created by either the user or by `terminal`. If a path is undefined, it defaults to using an expected absolute `path`. Otherwise is uses the user defined `path` instead.
+
+`command` is constructed by an anonymous function that is only accessible through a `MetaShell.command` method call. This call will yield a string that can be passed to `osascript`. This is Mac OS X specific, but may work on another system that can execute `osascript` itself; I'm assuming since I haven't test this theory my self.
+
+i.e. :
+
+`$ shell option call script`
+
+translates to
+
+`$ gnome-terminal -x python script.py`
+
 ### Summary
+
+The `meta.object` is used to construct meta objects through the use of a `Shell` object. We will cover what the `Shell` object does in detail next.
 
 [[-> goto index|how-does-terminal-work#terminaljs---index]]
 
