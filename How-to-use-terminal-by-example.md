@@ -27,5 +27,8 @@ spawn.object.shell = 'terminator';
 spawn.object.option = '-x';
 
 // when we call the terminal instance, it will use terminator instead of the default value
+// i call it process because it is a process with its own PID designated by the OS
 let process = spawn.tty(object);
+
+process.unref();
 ```
