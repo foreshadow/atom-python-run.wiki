@@ -380,25 +380,218 @@ The `meta.object` is used to construct meta objects through the use of a `Shell`
 
 ## class Shell
 
+The `Shell` class creates a `Shell.object` according to its local environment. A `path` can be passed to the `constructor`, appropriate method according to the local environment, or by manually invoking the `setUp()` method which determines the local environment automatically.
+
 ### Parameters
+
+* `path` A 'String' containing a path to a executable
 
 ### Object
 
+```
+class Shell extends Base {
+    constructor(path) {
+        super();
+        this.set(this.setUp(path));
+    }
+
+    win32(path) {
+        return new MetaShell({
+            'shell': process.env.COMSPEC,
+            'option': ['/c', 'start'],
+            'call': 'python',
+            'script': path
+        });
+    }
+
+    darwin(path) {
+        return new MetaShell({
+            'shell': 'osascript',
+            'option': ['-e'],
+            'call': 'python',
+            'script': path
+        });
+    }
+
+    linux(path) {
+        let session = new LinuxSessionWrapper();
+        return new MetaShell({
+            'shell': session.get().shell,
+            'option': [session.get().option],
+            'call': 'python',
+            'script': path
+        });
+    }
+
+    setUp(path) {
+        switch (process.platform) {
+            case 'win32':
+                return this.win32(path).object;
+            case 'darwin':
+                return this.darwin(path).object;
+            case 'linux':
+                return this.linux(path).object;
+            default:
+                return null;
+        }
+    }
+}
+```
+
 ### Usage
 
+```
+> terminal = require('./terminal')
+{ Base: [Function: Base],
+  LinuxSessionWrapper: [Function: LinuxSessionWrapper],
+  MetaShell: [Function: MetaShell],
+  Shell: [Function: Shell],
+  Log: [Function: Log],
+  SpawnWrapper: [Function: SpawnWrapper] }
+>
+> shell = new terminal.Shell()
+Shell {
+  object: 
+   { shell: 'gnome-terminal',
+     option: [ '-x' ],
+     call: 'python',
+     script: '/home/th3ros/.atom/packages/atom-python-run/cp/main.py',
+     command: [Function: command] } }
+```
+
+Notice here how we do NOT have to pass any parameters to the `terminal.Shell` call. Also note how the `path` parameter is optional as well. `script` has its own path value built-in. However, we can always change the path value.
+
+```
+> shell = new terminal.Shell('/some/path/to/some/executable')
+Shell {
+  object: 
+   { shell: 'gnome-terminal',
+     option: [ '-x' ],
+     call: 'python',
+     script: '/some/path/to/some/executable',
+     command: [Function: command] } }
+```
+
 ### Summary
+
+`Shell` is one of only 2 objects that are required. `SpawnWrapper` is the other required object. `Shell` creates a meta `object` that contains meta data to be passed to the `child_process.spawn` method call. 
+
+On it's own, it does nothing. However, it contains basic required information to spawn a CLI instance for any particular OS depending on the system it's executed in.
 
 [[-> goto index|how-does-terminal-work#terminaljs---index]]
 
 ## class Log
 
+Automate the logging process while executing in Atom. Creates a `Log.object` to capture and print basic I/O operations to `stdout`.
+
 ### Parameters
+
+* base
+* source
 
 ### Object
 
+```
+class Log extends Base {
+    constructor(base, ...source) {
+        super();
+        this.set(base, ...source)
+    }
+
+    metaData() {
+        console.log(
+            `platform: ${process.platform}\n` +
+            `shell: ${this.object.meta.shell}\n` +
+            `option: ${this.object.meta.option}\n` +
+            `call: ${this.object.meta.call}\n` +
+            `script: ${this.object.meta.script}\n` +
+            `command: ${this.object.meta.command(this.get().args)}`
+        );
+    }
+
+    params() {
+        console.log(
+            `options: ${JSON.stringify(this.object.options, null, 4)}\n` +
+            `args: ${this.object.args}\n` +
+            `cp: ${this.object.cp}`
+        );
+    }
+
+    tty() {
+        this.object.tty.stdout.on('data', (data) => {
+            console.log(`stdout: ${data}`);
+        });
+        this.object.tty.stderr.on('data', (data) => {
+            console.log(`stderr: ${data}`);
+        });
+        this.object.tty.on('close', (code) => {
+            console.log(`child process exited with code ${code}`);
+        });
+    }
+
+    call() {
+        this.metaData();
+        this.params();
+        this.tty();
+    }
+}
+```
+
 ### Usage
 
+A Log call will require an object during instantiation with the following format:
+* `tty`       Requires a 'ChildProcess' instance
+* `options`   The 'options' object passed to 'spawn()'
+* `args`      The parameters to be executed by the cli instance
+* `cp`        A 'Boolean' value that determines a cli instance call
+* `meta`      The meta data to be passed to a cli instance call
+
+```
+> terminal = require('./terminal')
+{ Base: [Function: Base],
+  LinuxSessionWrapper: [Function: LinuxSessionWrapper],
+  MetaShell: [Function: MetaShell],
+  Shell: [Function: Shell],
+  Log: [Function: Log],
+  SpawnWrapper: [Function: SpawnWrapper] }
+>
+> shell = new terminal.Shell()
+Shell {
+  object: 
+   { shell: 'gnome-terminal',
+     option: [ '-x' ],
+     call: 'python',
+     script: '/home/th3ros/.atom/packages/atom-python-run/cp/main.py',
+     command: [Function: command] } }
+>
+> log = new terminal.Log({'meta': shell.object}, {'args': ['python', '/path/to/hello.py']})
+Log {
+  object: 
+   { meta: 
+      { shell: 'gnome-terminal',
+        option: [Object],
+        call: 'python',
+        script: '/home/th3ros/.atom/packages/atom-python-run/cp/main.py',
+        command: [Function: command] },
+     args: [ 'python', '/path/to/hello.py' ] } }
+>
+> log.metaData()
+platform: linux
+shell: gnome-terminal
+option: -x
+call: python
+script: /home/th3ros/.atom/packages/atom-python-run/cp/main.py
+command: tell app "Terminal" to do script "python /home/th3ros/.atom/packages/atom-python-run/cp/main.py python /path/to/hello.py"
+undefined
+```
+
+The `meta` property should contain a `Shell` instance object because the `metaData()` method expects specific properties to be available. This object should be used ONLY after `spawn` has executed and a tty instance has been created.
+
+It's important to note that at least one key/value pair is required to create a valid Log instance, but will ultimately fail once the `call()` method is executed.
+
 ### Summary
+
+This object is used by the `SpawnWrapper` object to log `spawn`s execution to Atoms `console.log`.
 
 [[-> goto index|how-does-terminal-work#terminaljs---index]]
 
