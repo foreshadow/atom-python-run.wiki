@@ -1,244 +1,135 @@
 # terminal.js
 
-## Index
+## terminal.js - Index
 
-[[part 1|how-does-terminal-work#terminaljs---part-1]]
+[[0 - Introduction|how-does-terminal-work#introduction]]
 
-## terminal.js - part 1
-### how it's supposed to work in theory
-**coffeescript or javascript?**
-atom uses coffeescript by default (imho is still a curveball) and can still use javascript because node is built-in to it by default. npm provides a coffeescript package which is used by node to translate and/or execute the code. i'm comfortably acquainted with javascript, so i wrote it in javascript.
+[[1 - class Base|how-does-terminal-work#class-base]]
 
-**where i'm going with this?**
-i'll start with **linux** first, then work my way to **mac os x**, and then leave **windows** for last. **linux** is the most complicated out of the 3 and requires extra information that the others do not. **mac os x** requires an extra step that windows does not. this basically means that **windows** has the most basic setup, mainly in part because of its unilateral, and universal, nature.
+[[2 - class LinuxSessionWrapper|how-does-terminal-work#class-linuxsessionwrapper]]
 
-**what is a tty?**
-the idea was to create an object named `tty`. the object `tty` is meant to handle a terminal, or console, or command line interface window. it has many names, most of which have been adapted throughout [history](https://en.wikipedia.org/wiki/Teleprinter). which is why i constantly refer to it as a tty, terminal, or cli instance; because that's exactly what it is. 
+[[3 - class MetaShell|how-does-terminal-work#class-metashell]]
 
-today, on a modern linux console, each active login terminal session is referred to as a `tty`. which is what i named it after. in windows, we informally refer to it as the dos-prompt, or command prompt.
+[[4 - class Shell|how-does-terminal-work#class-shell]]
 
-**what is a tty in atom-python-run?**
-the first step is to identify the operating system. after that, we determine the default shell, its execution option, and the script to be executed. in `atom-python-run`, that script happens to be `cp`. `cp` then executes a script to be passed to it. this is usually a command set in settings and looks something like this: `python {file}`. hit f5 or f6 and you create a terminal instance which calls a script within that terminal instance.
+[[5 - class Log|how-does-terminal-work#class-log]]
 
-**what is a tty process?**
-node has a few modules, objects, and methods for handling processes. the one used in `atom-python-run` is `child_process.spawn`. because javascript is functional (and weird with scoping) and is an event-driven language, you can only interact with a spawned process during an occurring event. it's easier to just feed it input and grab the output than to manipulate the process; which is why `cp` is used. instead of creating a view, we ask the OS to create a tty instance. `cp` executes the selected script and "holds" the instance open waiting for user input.
+[[6 - class SpawnWrapper|how-does-terminal-work#class-spawnwrapper]]
 
-## terminal.js - part 2
-### how it works in application
-**at a glance**
-first we determine the OS, set the `tty` for the OS, `spawn` a `tty` that calls `cp`, and `cp` handles that process. this is all automated so we don't have to hard code anything in to the module, the plugin, or the any of its dependencies. this also allows a bit of flexibility on the programmers, and end users, part and allows us to be able to do this
+## Introduction
+
+This module was written and tested in JavaScript. If you prefer CoffeeScript, you can use `coffee` to translate the module. I used JavaScript because that is what I am comfortable with.
+
+`terminal` is a module that I created for the atom-python-run module. Outside of this use, I see no real need or purpose for it. It determines the Operating System and sets a default value for the type of CLI, CLI execution option, and passes user defined arguments to be executed by the `<ChildProcess>` instance.
+
+The whole point of this is to automate the process of creating the right type of `<ChildProcess>` for a given system. I wanted `atom-python-run` to be able to execute on any system I might use. This allows me to use this module on Windows, Mac OS X, and Linux based Operating Systems that support the Atom text editor.
+
+`atom-python-run` executes your code in a Command Line Interface instance. Different Operating Systems use different CLI's. These CLI's might even require different commands. The code is executed and then paused by the `cp` module. `terminal` optionally logs `stdout` and `stderr` to the `console.log`.
+
+I created classes based on functions that were grouped together by all working on the same object. Each object has a single function and outputs that object based on its input. This will become clear later on. The easiest way to explain what terminal actually does is to just go through it and break it down.
+
+## class Base
+
+This is a special class and contains meta data used for a generic property called `object`. It has a method `set()` and a method `get()`. The `constructor` uses Base's built-in `set()` method. This will be our base, or root, class. All other classes inherent this class.
+
+* parameters
+* * base   - the base object
+* * source - a list of objects to be merged with `base`
+
 ```
-let log = true;
-let options = {
-    cwd: info.dir,
-    detached: true,
-};
-cmds = [log, options, nocp, ...cmds];
-let tty = terminal.type.spawns_tty(...cmds);
-tty.unref();
-```
-let me explain from the start. 
+class Base {
+    constructor(base, ...source){
+        this.set(base, ...source)
+    }
 
-```terminal.type.spawns_tty(...cmds);```
+    get() {
+        return this.object;
+    }
 
-`terminal` is the module name and `type` is the object. `terminal.type.spawns_tty` is a method that wraps `child_process.spawn` and executes according to the environment its in. 
+    set(base, ...source) {
+        if (null == base) {
+            this.object = new Object();
+        } else if (null == source) {
+            this.object = Object.assign({}, base);
+        } else {
+            this.object = Object.assign(base, ...source);
+        }
+    }
 
-all the logic that asks if this is windows, if it is windows, what shell am i using, if im using that shell, what option am i using, if im using that option, what am i executing; and so on and so forth is handled by the `terminal.type` object automatically in the background.
-
-**linux**
-linux has a variety of desktop environments and with these environments a variety of graphical terminals each with their own options as well. the list is long. i went for the most common environments and terminals. its ugly and can't really be helped.
-
-first i ask it what desktop session it's using. this function returns the terminal name as a string. we then use the terminal to figure out what option its using. from there, we have an object that has the terminal name and option for that environment.
-```
-let shell = function () {
-    switch (process.env.GDMSESSION) {
-        // if session is using gtk
-        case 'ubuntu':
-        case 'ubuntu-2d':
-        case 'gnome':
-        case 'gnome-shell':
-        case 'gnome-classic':
-        case 'gnome-fallback':
-        case 'cinnamon':
-            return "gnome-terminal";
-        // xfce session has its own terminal, xfce is gtk compatible
-        case 'xfce':
-            return "xfce4-terminal";
-        // if session is using qt, kde and lxde are qt compatible
-        case 'kde-plasma':
-            return "konsole";
-        case 'Lubuntu':
-            return "lxterminal";
-        default:
-            // attempt to determine desktop session
-            switch (process.env.XDG_CURRENT_DESKTOP) {
-                case 'Unity':
-                case 'GNOME':
-                case 'X-Cinnamon':
-                    return "gnome-terminal";
-                case 'XFCE':
-                    return "xfce4-terminal";
-                case 'KDE':
-                    return "konsole";
-                case 'LXDE':
-                    return "lxterminal";
-                // if unknown session, default to xterm
-                default:
-                    return "xterm";
+    isEmpty() {
+        for(var property in this.object) {
+            if(this.object.hasOwnProperty(property)) {
+                return false;
             }
-    }
-};
-
-
-let shell_option = function (shell) {
-    // determine the shells default execution option
-    switch (shell) {
-        case 'gnome-terminal':
-        case 'xfce4-terminal':
-            return "-x"
-        case 'konsole':
-        case 'lxterminal':
-        default:
-            return "-e"
-    }
-};
-
-
-let Terminal = function (name, option) {
-    this.name = name;
-    this.option = option;
-};
-
-
-let name = shell();
-let option = shell_option(name);
-
-exports.terminal = new Terminal(name, option);
-```
-linux is the only environment that we do this for. darwin uses `quartz` and windows uses `aero`. darwin happens to use the `terminal.app` while windows uses `cmd` or `powershell`. the newer version of windows 10 with the fall creators update will officially include windows subsystem for linux (WSL) as well.
-
-**darwin/mac os x**
-darwin uses quartz desktop environment and a utility named `osascript` to execute scripts within a terminal. this means the command is passed to `osascript` and is directly passed to `terminal.app`. this is more clearly explained with the `terminal.type.has_a_tty` method used as an example.
-
-## terminal.js - part 3
-### how to determine if we have a tty
-**has_a_script**
-this is a function that determines the default script to execute during the tty instantiation. if no filepath is given, it determines the default path to use, which is an absolute path. this allows us to use a relative path instead if we need to. this is as much for flexibility as it is dependability.
-```
-let has_a_script = function (filepath) {
-    if (null == filepath) {
-        if ('win32' === process.platform) {
-            filepath = `${process.env.USERPROFILE}\\.atom\\packages\\atom-python-run\\cp\\main.py`;
-        } else {
-            filepath =  `${process.env.HOME}/.atom/packages/atom-python-run/cp/main.py`;
         }
+        return JSON.stringify(this.object) === JSON.stringify({});
     }
-    return filepath;
-};
+}
 ```
-
-**has_a_tty**
-the general outline is that 1 of 3 objects will be created. only 1 object is ever created. each object has the general outline of having the the `shell`, `option`, `call`, and `script` to be executed by `child_process.spawn`. 
+Now that we have our `<Base>` defined, we can test it out in `node`. Open a CLI instance, go to the working directory where `terminal.js` is located, and start `nodejs`.
 
 ```
-let Win32TTY = function (filepath) {
-    this.shell = process.env.COMSPEC;
-    this.option = ['/c', 'start'];
-    this.call = 'python';
-    this.script = has_a_script(filepath);
-};
+$ pwd
+/home/myUserName/.atom/packages/atom-python-run/lib
+$ node
+>
+> terminal = require('./terminal')
+{ Base: [Function: Base],
+  LinuxSessionWrapper: [Function: LinuxSessionWrapper],
+  MetaShell: [Function: MetaShell],
+  Shell: [Function: Shell],
+  Log: [Function: Log],
+  SpawnWrapper: [Function: SpawnWrapper] }
+>
+> base = new terminal.Base()
+Base { object: {} }
 ```
 
-this object is a model of how to create a base tty instance within that operating systems environment. the only instance in which we add an extra "member" to the model is when we happen to be executing in darwin and need to call the anonymous function called `command`.
+It is literally what it looks like. Instead of repeating my code every where, I encapsulated the common operations within this class. I needed to be able to set objects and retrieve objects. These objects are stored as the generic property named object. 
 
 ```
-let DarwinTTY = function (filepath) {
-    this.shell = 'osascript';
-    this.option = '-e';
-    this.call = 'python'
-    this.script = has_a_script(filepath);
-    this.command = function (...args) {
-        let path = this.call + " " + this.script;
-        for (let token of args) {
-            path += ` ${token}`;
-        }
-        return `tell app "Terminal" to do script "${path}"`
-    };
-};
+> base.set({'shell':'gnome-terminal'})
+undefined
+> base.get()
+{ shell: 'gnome-terminal' }
+> base.object
+{ shell: 'gnome-terminal' }
 ```
-instead of calling `shell`, `option`, `call`, and `script` individually, we allow `command` to carefully construct what `osascript` expects; a string that is executed in a specific format. it has to be passed this way, otherwise it will fail. i tried many methods before coming to this conclusion.
 
-**the bigger picture**
-i explain this is more detail while explaining the spawn wrapper set. for now, this is what `terminal.type.has_a_tty` looks like as a general model.
-```
-const linux = require('./linux');
-
-
-let has_a_script = function (filepath) {
-    if (null == filepath) {
-        if ('win32' === process.platform) {
-            filepath = `${process.env.USERPROFILE}\\.atom\\packages\\atom-python-run\\cp\\main.py`;
-        } else {
-            filepath =  `${process.env.HOME}/.atom/packages/atom-python-run/cp/main.py`;
-        }
-    }
-    return filepath;
-};
-
-
-let Win32TTY = function (filepath) {
-    this.shell = process.env.COMSPEC;
-    this.option = ['/c', 'start'];
-    this.call = 'python';
-    this.script = has_a_script(filepath);
-};
-
-
-let LinuxTTY = function (filepath) {
-    this.shell = linux.terminal.name;
-    this.option = [linux.terminal.option];
-    this.call = 'python';
-    this.script = has_a_script(filepath);
-};
-
-
-let DarwinTTY = function (filepath) {
-    this.shell = 'osascript';
-    this.option = '-e';
-    this.call = 'python'
-    this.script = has_a_script(filepath);
-    this.command = function (...args) {
-        let path = this.call + " " + this.script;
-        for (let token of args) {
-            path += ` ${token}`;
-        }
-        return `tell app "Terminal" to do script "${path}"`
-    };
-};
-
-
-let has_a_tty = function (filepath) {
-    switch (process.platform) {
-        case 'win32':
-            return new Win32TTY(filepath);
-        case 'linux':
-            return new LinuxTTY(filepath);
-        case 'darwin':
-            return new DarwinTTY(filepath);
-    }
-};
-
-
-exports.has_a_tty = has_a_tty;
-```
-note that `has_a_tty` is a function that returns an object. it is not an object itself. 
-
-this also allows us to change these properties later if we want to allowing some flexibility. javascript only really has privacy while executing an anonymous function or setting a `prototype`. otherwise, any attribute of that object is public.
-
-this allows me to later make a call to change the `shell`, `option`, `call`, and `script` later on if i want to or need to. for example, i can change the `shell` before the `spawn` wrapper is called and it will attempt to use that `shell` instead.
+You can pass as many objects as necessary. It's important to note that if you modify a object, you need to copy it and 
+then append a new object to it; Otherwise it will be lost.
 
 ```
-terminal.type.has_a_tty.shell = 'terminator';
-terminal.type.has_a_tty.option = ['-e'];
-terminal.type.spawns_tty(...cmds);
+> base.set({'shell':'gnome-terminal'})
+undefined
+> base.get()
+{ shell: 'gnome-terminal' }
+> base.set({'option': '-x'})
+undefined
+> base.get()
+{ option: '-x' }
 ```
+
+In order to preserve the object, I did this instead.
+
+```
+> base.set(base.get(), {'option':['-x']})
+undefined
+> base.get()
+{ shell: 'gnome-terminal', option: [ '-x' ] }
+```
+
+Obviously, I could have done something simpler like this.
+
+```
+> base.object.call = 'python'
+'python'
+> base.object
+{ shell: 'gnome-terminal', option: [ '-x' ], call: 'python' }
+```
+
+Regardless, in all instances, it's the same end result. I create a new `<Object>` instance and create a copy of any object passed to any `<Base>` instance. The `<Base>` instance is an abstract representation of what ever it may be. This allowed me to create objects on the fly in a more coherent and consistent manner.
+
+I did this because I wanted each of the classes to have one object as its input and output. This allowed me to use arbitrary key/value pairs for each class which would ultimately only share the object passed between them. 
+
+Everything else is accessible of course; however, this is unnecessary since each object instance is taken care of by its constructor. All that's required it to retrieve the object and pass it to the next one without ever having to explicitly call it.
