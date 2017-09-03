@@ -20,9 +20,9 @@
 
 This module was written and tested in JavaScript. If you prefer CoffeeScript, you can use `coffee` to translate the module. I used JavaScript because that is what I am comfortable with.
 
-`terminal` is a module that I created for the atom-python-run module. Outside of this use, I see no real need or purpose for it. It determines the Operating System and sets a default value for the type of CLI, CLI execution option, and passes user defined arguments to be executed by the `<ChildProcess>` instance.
+`terminal` is a module that I created for the atom-python-run module. Outside of this use, I see no real need or purpose for it. It determines the Operating System and sets a default value for the type of CLI, CLI execution option, and passes user defined arguments to be executed by the `ChildProcess` instance.
 
-The whole point of this is to automate the process of creating the right type of `<ChildProcess>` for a given system. I wanted `atom-python-run` to be able to execute on any system I might use. This allows me to use this module on Windows, Mac OS X, and Linux based Operating Systems that support the Atom text editor.
+The whole point of this is to automate the process of creating the right type of `ChildProcess` for a given system. I wanted `atom-python-run` to be able to execute on any system I might use. This allows me to use this module on Windows, Mac OS X, and Linux based Operating Systems that support the Atom text editor.
 
 `atom-python-run` executes your code in a Command Line Interface instance. Different Operating Systems use different CLI's. These CLI's might even require different commands. The code is executed and then paused by the `cp` module. `terminal` optionally logs `stdout` and `stderr` to the `console.log`.
 
@@ -66,7 +66,7 @@ class Base {
     }
 }
 ```
-Now that we have our `<Base>` defined, we can test it out in `node`. Open a CLI instance, go to the working directory where `terminal.js` is located, and start `nodejs`.
+Now that we have our `Base` defined, we can test it out in `node`. Open a CLI instance, go to the working directory where `terminal.js` is located, and start `nodejs`.
 
 ```
 $ pwd
@@ -128,7 +128,7 @@ Obviously, I could have done something simpler like this.
 { shell: 'gnome-terminal', option: [ '-x' ], call: 'python' }
 ```
 
-Regardless, in all instances, it's the same end result. I create a new `<Object>` instance and create a copy of any object passed to any `<Base>` instance. The `<Base>` instance is an abstract representation of what ever it may be. This allowed me to create objects on the fly in a more coherent and consistent manner.
+Regardless, in all instances, it's the same end result. I create a new `Object` instance and create a copy of any object passed to any `Base` instance. The `Base` instance is an abstract representation of what ever it may be. This allowed me to create objects on the fly in a more coherent and consistent manner.
 
 I did this because I wanted each of the classes to have one object as its input and output. This allowed me to use arbitrary key/value pairs for each class which would ultimately only share the object passed between them. 
 
