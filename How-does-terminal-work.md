@@ -32,12 +32,12 @@ I created classes based on functions that were grouped together by all working o
 
 This is a special class and contains meta data used for a generic property called `object`. It has a method `set()` and a method `get()`. The `constructor` uses Base's built-in `set()` method. This will be our base, or root, class. All other classes inherent this class.
 
-### Base Parameters
+### Parameters
 
 * base   - the base object
 * source - a list of objects to be merged with `base`
 
-### Base Object
+### Object
 
 ```
 class Base {
@@ -70,7 +70,7 @@ class Base {
 }
 ```
 
-### Base Object Usage
+### Usage
 
 Now that we have our `Base` defined, we can test it out in `node`. Open a CLI instance, go to the working directory where `terminal.js` is located, and start `nodejs`.
 
@@ -134,7 +134,7 @@ Obviously, I could have done something simpler like this.
 { shell: 'gnome-terminal', option: [ '-x' ], call: 'python' }
 ```
 
-### Base Object Summary
+### Summary
 
 Regardless, in all instances, it's the same end result. I create a new `Object` instance and create a copy of any object passed to any `Base` instance. The `Base` instance is an abstract representation of what ever it may be. This allowed me to create objects on the fly in a more coherent and consistent manner.
 
@@ -142,12 +142,64 @@ I did this because I wanted each of the classes to have one object as its input 
 
 Everything else is accessible of course; however, this is unnecessary since each object instance is taken care of by its constructor. All that's required it to retrieve the object and pass it to the next one without ever having to explicitly call it.
 
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
+
 ## class LinuxSessionWrapper
+
+### Parameters
+
+### Object
+
+### Usage
+
+### Summary
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
 
 ## class MetaShell
 
+### Parameters
+
+### Object
+
+### Usage
+
+### Summary
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
+
 ## class Shell
+
+### Parameters
+
+### Object
+
+### Usage
+
+### Summary
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
 
 ## class Log
 
+### Parameters
+
+### Object
+
+### Usage
+
+### Summary
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
+
 ## class SpawnWrapper
+
+### Parameters
+
+### Object
+
+### Usage
+
+### Summary
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
