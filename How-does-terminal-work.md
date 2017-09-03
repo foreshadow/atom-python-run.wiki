@@ -26,11 +26,13 @@ The whole point of this is to automate the process of creating the right type of
 
 `atom-python-run` executes your code in a Command Line Interface instance. Different Operating Systems use different CLI's. These CLI's might even require different commands. The code is executed and then paused by the `cp` module. `terminal` optionally logs `stdout` and `stderr` to the `console.log`.
 
-I created classes based on functions that were grouped together by all working on the same object. Each object has a single function and outputs that object based on its input. This will become clear later on. The easiest way to explain what terminal actually does is to just go through it and break it down.
+I created classes based on functions that were grouped together by all working on the same object. Each object has a single function and outputs that object based on its input. The key to understanding how `terminal` works is to realize it has cascading side-effects. This will become clear later on. The easiest way to explain what terminal actually does is to just go through it and break it down.
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
 
 ## class Base
 
-This is a special class and contains meta data used for a generic property called `object`. It has a method `set()` and a method `get()`. The `constructor` uses Base's built-in `set()` method. This will be our base, or root, class. All other classes inherent this class.
+This is a special class and contains meta data used for a generic property called `object`. It has a method `set()` and a method `get()`. The `constructor` uses `Base`'s built-in `set()` method. The `isEmpty()` method is used to determine whether or not the `object` itself is empty. This will be our base, or root, class. All other classes inherent this class.
 
 ### Parameters
 
@@ -146,13 +148,116 @@ Everything else is accessible of course; however, this is unnecessary since each
 
 ## class LinuxSessionWrapper
 
+This object determines the default shell, and the default shell option, by determining the users current desktop environment (or session) for Linux. This object applies to the Linux context alone.
+
 ### Parameters
+
+None
 
 ### Object
 
+```
+class LinuxSessionWrapper extends Base {
+    constructor() {
+        super();
+        let shell = this.setupDefaultShell();
+        let option = this.setupDefaultOption(shell);
+        this.set({
+            'shell': shell,
+            'option': option
+        });
+    };
+
+    getSessionTerminal() {
+        switch (process.env.GDMSESSION) {
+            case 'ubuntu':
+            case 'ubuntu-2d':
+            case 'gnome':
+            case 'gnome-shell':
+            case 'gnome-classic':
+            case 'gnome-fallback':
+            case 'cinnamon':
+                return "gnome-terminal";
+            case 'xfce':
+                return "xfce4-terminal";
+            case 'kde-plasma':
+                return "konsole";
+            case 'Lubuntu':
+                return "lxterminal";
+            default:
+                return null;
+        }
+    }
+
+    getDesktopTerminal() {
+        switch (process.env.XDG_CURRENT_DESKTOP) {
+            case 'Unity':
+            case 'GNOME':
+            case 'X-Cinnamon':
+                return "gnome-terminal";
+            case 'XFCE':
+                return "xfce4-terminal";
+            case 'KDE':
+                return "konsole";
+            case 'LXDE':
+                return "lxterminal";
+            default:
+                return "xterm";
+        }
+    }
+
+    setupDefaultShell() {
+        let shell = this.getSessionTerminal();
+
+        if (null === shell) {
+            shell = this.getDesktopTerminal();
+        }
+
+        return shell;
+    }
+
+    setupDefaultOption(shell) {
+        // determine the shells default execution option
+        switch (shell) {
+            case 'gnome-terminal':
+            case 'xfce4-terminal':
+                return "-x";
+            case 'konsole':
+            case 'lxterminal':
+            default:
+                return "-e";
+        }
+    }
+};
+```
+
+The environment variable `GDMSESSION` is checked first. If that does NOT yield a value, the environment variable `XDG_CURRENT_DESKTOP` is checked. If that fails as well, the default graphical shell, `xterm`, is used instead.
+
+The value yielded from the `shell` is then used to determine the option. These values are then `set()` to its built-in `object` property for later access.
+
 ### Usage
 
+```
+$ node
+> 
+> terminal = require('./terminal')
+{ Base: [Function: Base],
+  LinuxSessionWrapper: [Function: LinuxSessionWrapper],
+  MetaShell: [Function: MetaShell],
+  Shell: [Function: Shell],
+  Log: [Function: Log],
+  SpawnWrapper: [Function: SpawnWrapper] }
+> 
+> session = new terminal.LinuxSessionWrapper()
+LinuxSessionWrapper { object: { shell: 'gnome-terminal', option: '-x' } }
+> 
+> session.object
+{ shell: 'gnome-terminal', option: '-x' }
+```
+
 ### Summary
+
+The only reason this object exists is to assist in determining the default `shell` and default execution `option` for that `shell`. There are no arguments passed to the `constructor` and the `constructor` takes care of the generic `object`s creation.
 
 [[-> goto index|how-does-terminal-work#terminaljs---index]]
 
