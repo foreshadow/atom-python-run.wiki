@@ -16,6 +16,8 @@
 
 [[6 - class SpawnWrapper|how-does-terminal-work#class-spawnwrapper]]
 
+[[7 - Summary|how-does-terminal-work#summary-5]]
+
 ## Introduction
 
 This module was written and tested in JavaScript. If you prefer CoffeeScript, you can use `coffee` to translate the module. I used JavaScript because that is what I am comfortable with.
@@ -597,12 +599,203 @@ This object is used by the `SpawnWrapper` object to log `spawn`s execution to At
 
 ## class SpawnWrapper
 
+`SpawnWrapper` class creates a `child_process.spawn()` wrapper object. A `Shell.object` is passed to `SpawnWrapper` during instantiation. The `Shell.tty()` method is used to create a `ChildProcess` object.
+
 ### Parameters
+
+* base
+* source
 
 ### Object
 
+```
+class SpawnWrapper extends Base {
+    constructor(base, ...source) {
+        super();
+        this.set(base, ...source);
+    }
+
+    spawnWin32(model) {
+        function cp(object, ...args) {
+            if (model.cp) {
+                return [...object.option, object.call, object.script, ...args];
+            } else {
+                return [...object.option, ...args];
+            }
+        }
+        return spawn(
+            this.object.shell,
+            [...cp(this.object, ...model.args)],
+            model.options
+        )
+    }
+
+    spawnDarwin(model) {
+        // darwin should never be modified or configured in any way. doing
+        // so risks breaking the required tool chain.
+        return spawn(
+            this.object.shell,
+            [ ...this.object.option,
+                this.object.command(...model.args)
+            ],
+            model.options
+        );
+    }
+
+    spawnWrapper(model) {
+        switch (process.platform) {
+            case 'linux':
+            case 'win32':
+                return this.spawnWin32(model);
+            case 'darwin':
+                return this.spawnDarwin(model);
+            default:
+                return null;
+        }
+    }
+
+    optionWrapper(options) {
+        function isEmpty(object) {
+            for(var property in object) {
+                if(object.hasOwnProperty(property)) {
+                    return false;
+                }
+            }
+            return JSON.stringify(object) === JSON.stringify({});
+        }
+        if (isEmpty(options)) {
+            options = {
+                'cwd': undefined,
+                'detached': false
+            };
+        }
+        return options;
+    }
+
+    tty(model) {
+        model.options = this.optionWrapper(model.options);
+        let tty = this.spawnWrapper(model);
+        if (model.log) {
+            new Log({
+                'tty': tty,
+                'args': model.args,
+                'options': model.options,
+                'cp': model.cp,
+                'meta': this.object
+            }).call();
+        }
+        return tty;
+    }
+}
+```
+
 ### Usage
 
-### Summary
+```
+> terminal = require('./terminal')
+{ Base: [Function: Base],
+  LinuxSessionWrapper: [Function: LinuxSessionWrapper],
+  MetaShell: [Function: MetaShell],
+  Shell: [Function: Shell],
+  Log: [Function: Log],
+  SpawnWrapper: [Function: SpawnWrapper] }
+>
+> shell = new terminal.Shell()
+Shell {
+  object: 
+   { shell: 'gnome-terminal',
+     option: [ '-x' ],
+     call: 'python',
+     script: '/home/th3ros/.atom/packages/atom-python-run/cp/main.py',
+     command: [Function: command] } }
+>
+> spawn = new terminal.SpawnWrapper(shell.object)
+SpawnWrapper {
+  object: 
+   { shell: 'gnome-terminal',
+     option: [ '-x' ],
+     call: 'python',
+     script: '/home/th3ros/.atom/packages/atom-python-run/cp/main.py',
+     command: [Function: command] } }
+```
+
+The `tty()` method takes a single object called `model` which is a pseudo representation of how the `ChildProcess` object should be created.
+
+* `log`       A flag based 'Boolean' value
+* `cp`        Ditto...
+* `args`      An 'Array' of arguments to be executed by a cli instance
+* `options`   The 'options' object passed to 'child_process.spawn()'
+
+```
+> model = {
+...     'log': true,
+...     'cp': true,
+...     'options': {},
+...     'args': [
+...         'python',
+...         `${process.env.HOME}/Documents/Python/hello.py`
+...     ]
+... }
+{ log: true,
+  cp: true,
+  options: {},
+  args: [ 'python', '/home/th3ros/Documents/Python/hello.py' ] }
+```
+
+The object passed to this wrapper is the `Shell` object. The instance of the `Shell` object is used to determine the call that is made to the `child_process.spawn` method. Once a wrapper instance has been instantiated, the only method that should be called is the `tty()` method. `SpawnWrapper.tty()` will return the active `ChildProcess` object after execution.
+
+```
+> spawn.tty(model)
+platform: linux
+shell: gnome-terminal
+option: -x
+call: python
+script: /home/th3ros/.atom/packages/atom-python-run/cp/main.py
+command: tell app "Terminal" to do script "python /home/th3ros/.atom/packages/atom-python-run/cp/main.py python /home/th3ros/Documents/Python/hello.py"
+options: {
+    "detached": false
+}
+args: python,/home/th3ros/Documents/Python/hello.py
+cp: true
+ChildProcess { ...lots of stuff here... }
+child process exited with code 0
+```
+
+[[-> goto index|how-does-terminal-work#terminaljs---index]]
+
+## Summary
+
+You only need the `Shell` and `SpawnWrapper` classes. Create a `Shell` object and pass `Shell.object` or `Shell.get` to the `SpawnWrapper` object.
+
+`> let shell = new Shell();`
+
+When `shell` is created, it automatically determines the OS and creates an object defining the parameters to pass to `child_process.spawn` in the background.
+
+`> let spawn = new(shell.object);`
+
+When `spawn` is created, it uses the `shell.object` to define the arguments that are passed to `child_process.spawn` when it is finally called. Before we call `spawn.tty`, we need to define a special object required by the method call.
+
+```
+> let object = {
+    'log': true,
+    'cp': true,
+    'options': {},
+    'args': [
+        'python',
+        `${process.env.HOME}/Documents/Python/hello.py`
+    ]
+};
+```
+
+* `log` is a flag for toggling 'stdout' and 'stderr' to atoms 'console.log'.
+* `cp` is a flag for using the 'cp' python module to run scripts.
+* `options` is the object to be passed to 'child_process.spawn' parameter.
+* `args` is an array that contains the arguments to pass to the `shell`; or to the `cp` script.
+
+Then call `spawn.tty` and pass the object defining the parameters to be passed to `child_process.spawn`.
+
+`> spawn.tty(object);`
+
+`spawn.tty` returns a `tty` object called `ChildProcess`.
 
 [[-> goto index|how-does-terminal-work#terminaljs---index]]
