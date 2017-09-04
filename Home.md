@@ -8,8 +8,6 @@
 
 [[How do I use terminal?|how-do-i-use-terminal]]
 
-[[An example on how to use terminal|how-to-use-terminal-by-example]]
-
 ## How does the `cp` module work?
 
 [[What is cp?|what-is-cp]]
