@@ -57,3 +57,28 @@ NOTE that If you want to modify the properties, you can do so after the `SpawnWr
 > spawn.object.option = ['-x'];
 // ...some more code...
 ```
+
+# Learning by example with `terminal`
+```
+'use strict';
+
+const terminal = require('./terminal');
+
+let object = {
+    'log': true,
+    'cp': true,
+    'options': {},
+    'args': [
+        'python',
+        `${process.env.HOME}/Documents/Python/hello.py`
+    ]
+}
+
+let shell = new terminal.Shell();
+
+let spawn = new terminal.SpawnWrapper(shell.object);
+
+let process = spawn.tty(object);
+
+process.unref();
+```
