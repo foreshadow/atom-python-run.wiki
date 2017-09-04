@@ -5,42 +5,46 @@ Each OS has it's own internal operations and they usually require specific calls
 
 Windows will always have `cmd`. Mac OS X will always use `terminal`. 
 
+For example. To run a program in a DOS prompt on Windows, we open a prompt and then feed it text based commands.
+
+```
+c:\> echo "Hello, World"
+Hello, World
+```
+
+In Mac OS X, we open Terminal and feed it a command.
+
+```
+$ echo "Hello, World"
+Hello, World
+```
+
+They both do the same thing, just in different ways.
+
+Every OS has it's own method for handling internal instructions and the processes that handle those instructions.
+
+In `node`, we can use `child_process.spawn()` to create a process object called `ChildProcess`. The only problem is that to open a Command Line Interface instance, we have to tell the OS how to do just that. Not only that, but we also have to be able to be flexible enough to run different shells. This basically means we have a problem with configuration as well.
+
+For example, in a Win32 based system we might expect to be able to use `cmd` or `powershell`. In Linux we might expect to use `gnome-terminal` or `konsole`. We might also want that shell to execute a command for us once that instance exists.
+
+On Windows
+
+```
+rem This would create a new prompt telling it to execute the command 'echo "Hello, World"'
+c:\> cmd /c start echo "Hello, World"
+```
+
+On Linux
+
+```
+# This would create a new prompt telling it to execute the command 'echo "Hello, World"'
+$ gnome-terminal -x echo "Hello, World
+```
+
+The `terminal` module automates the process of constructing a `ChildProcess` object that does just that. The object that is created is ultimately determined by the Operating System being used.
+
 Linux is a bit a more complicated and is a bit less determinate than either Windows or Mac OS X. That's because Windows and Mac OS X only use a single Desktop Environment. Windows uses `aero` and Mac OS X uses `quartz`. Linux happens to have a wide variety of Desktop Environments; `terminal` targets the most common ones to create a default value based on the current Desktop Session.
 
-Each Desktop Environment has a default shell that allows a user to use basic input/output text based operations.This I/O operation typically takes place through a tty instance. A tty instance is also known as a console, terminal, shell, and so on. It has a lot of names. For simplicity, I'll call it by it's most common name; A Command Line Interface or CLI for short.
-
-`terminal` figures out what OS it's running on, sets the default values unless instructed otherwise, and opens a local CLI to execute some type of Interpreter, REPL, Interactive Session, Binary, etc...
-
-For example, this is Putty while connected to a CLI Linux Raspberry Pi session:
-
-![command-line-interface](https://www.westfloridacomponents.com/mm5/graphics/L10/rbpi-command-line-interface.jpg)
-
-`terminal` passes relevant information to the CLI so that the interpreter can execute the given arguments. These arguments are abitrary. In the context of atom-python-run, it works something like this.
-
-`atom -> terminal -> cp -> GivenInterpreter -> GivenSourceFile`
-
-Atom calls terminal, which then calls cp, which then passes the given arguments which are typically defined in the `atom-python-run` settings pane.
-
-`atom -> settings -> packages -> atom-python-run -> settings`
-
-![atom-python-run-settings](https://photos-2.dropbox.com/t/2/AADrIxXrE2R4Krj7jz0lWzDfdYklPlnIoW63OU0rrseoaA/12/17471110/png/32x32/3/1504440000/0/2/atom-python-run-settings.png/EPzrgw0YjL0RIAIoAg/dzifw--aU4-7uCm3IYC-SaF45bYjxLYDRakxsmIXjns?dl=0&size=2048x1536&size_mode=3)
-
-We have an `Extension Filter`, 2 `Command` Fields each with an option to toggle the use of `cp`. `cp` is executed by default. When this option is checked off, `cp` will execute. When this option is unchecked, `cp` is not executed. In either case, `terminal` executes and starts a `<ChildProcess>` appropriate for the local system.
-
-The `Command` fields are the arguments passed to the `<ChildProcess>`.
-
-In a Win32 environment. It could be executed like this.
-
-`c:\> cmd /c start python .\cp\main.py python hello.py`
-
-These are the arguments that are passed to terminal by default for a Win32 environment.
-
-Similarily, in a Linux environment, it could be executed like this.
-
-`$ gnome-terminal -x python ./cp/main.py python hello.py`
-
-These are the arguments that are passed to terminal by default for a Linux environment.
-
-`terminal` is responsible for figuring out what CLI it will use and how to execute the arguments passed to that CLI.
+In short, `terminal` figures out what OS it's running on, sets the default values unless instructed otherwise, and opens a local CLI to execute some type of Interpreter, REPL, Interactive Session, Binary, etc...
 
 For further details, take a look at the [[How does terminal work?|how-does-terminal-work]] section of this wiki.
