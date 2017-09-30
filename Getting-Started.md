@@ -110,7 +110,7 @@ $ git branch
 * master
 $ git checkout -b alt
 Switched to a new branch 'alt'
-th3ros@raidmax:atom-python-run$ git branch
+$ git branch
 * alt
   master
 ```
@@ -149,7 +149,7 @@ $ ll
 total 16K
 drwxrwxr-x 2 th3ros th3ros 4.0K Sep 30 02:32 cp/
 -rw-rw-r-- 1 th3ros th3ros 2.0K Sep 30 02:32 main.py
-th3ros@raidmax:cp$ python main.py 
+$ python main.py 
 Usage: main.py [-h] [-p] [-f [filename]] repl args [args...]
 ```
 
