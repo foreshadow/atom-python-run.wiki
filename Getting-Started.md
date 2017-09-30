@@ -15,7 +15,8 @@ Navigate to your development path and clone `atom-python-run` using `git`.
 $ pwd
 /home/th3ros/Documents/Github
 $ git clone https://github.com/foreshadow/atom-python-run.git
-cd atom-python-run
+...git stuff here that i forgot to copy and paste...
+$ cd atom-python-run
 $ pwd
 /home/th3ros/Documents/Github/atom-python-run
 $ ls -l
