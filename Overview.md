@@ -1,22 +1,14 @@
-# Quick Start Guide
+# Overview
 
 ## About atom-python-run
 
 This package tells atom to make a system call which then executes your program for you.
 
-Learning how this module works is done best by understanding how the command line interface works. So I sincerely hope you're comfortable with it; or, at the very least, willing to work with it. All my examples will utilize the command line when available.
+All my examples will utilize the command line when available.
 
-## Prerequisite
-
-You'll want both Python and Node installed while you develop because it will ease the development process and allow easier investigation while debugging. I've found atoms debugging features to be limited in ability and even cryptic at times.
-
-```
-apm  >= 1.18.1
-npm  >= 3.10.10
-node >= 6.9.5 x64
-python >= 2.7.12
-git >= 2.7.4
-```
+* `cp` is a cli tool that utilizes flags to control the current running process. 
+* `terminal` is a module that creates a default process according to its system type. 
+* `atom-python-run` is the module that passes the call to spawn a process, execute your script within a sub-process, exits, and then pauses the current running process.
 
 ## How to access the command line
 
@@ -46,33 +38,6 @@ Mac OS X and Linux
 
 * `${HOME}/.atom/packages/atom-python-run`
 
-## `atom-python-run`s directory structure
-
-An overview of the core directory structure for the `atom-python-run` package
-
-```
-
-$ tree atom-python-run/
-atom-python-run - package name and directory
-├── CHANGELOG.md
-├── cp ------------------------ the cp python module
-│   ├── cp -------------------- the cp source module
-│   │   ├── fnp.py ------------ discerns whether the given string is a valid path/file name
-│   │   ├── __init__.py ------- required by each module according to python docs
-│   │   ├── lexer.py ---------- analyzes arguments given to cp and sets them to a `namespace`
-│   │   └── parse.py ---------- scans the `namespace` and executes according to `namespace`s configured parameters
-│   └── main.py --------------- the main executable
-├── keymaps
-│   └── atom-python-run.json
-├── lib
-│   ├── atom-python-run.js ---- the module loaded and executed by atom
-│   └── terminal.js ----------- creates a default process call according to operating system
-├── LICENSE.md
-├── package.json
-└── README.md
-
-4 directories, 12 files
-```
 
 ## Setting the directory to the package in the terminal window
 
@@ -92,6 +57,21 @@ C:\> cd {path-goes-here}
     or
 C:\> cd %userprofile%\.atom\packages\atom-python-run
 ```
+
+## Accessing `atom`s console
+
+Windows and Linux
+
+* Open `atom`
+* `Ctrl + Shift + I`
+* Click the `console` tab
+
+Mac OS X
+
+* Open `atom`
+* `Cmd + Alt + I`
+* Click the `console` tab
+
 
 ## Accessing the debugger
 
@@ -150,16 +130,29 @@ $ python -m pdb main.py
 (Pdb)
 ```
 
-## Accessing `atom`s console
+## `atom-python-run`s directory structure
 
-Windows and Linux
+An overview of the core directory structure for the `atom-python-run` package
 
-* Open `atom`
-* `Ctrl + Shift + I`
-* Click the `console` tab
+```
+$ tree atom-python-run/
+atom-python-run - package name and directory
+├── CHANGELOG.md
+├── cp ------------------------ the cp python module
+│   ├── cp -------------------- the cp source module
+│   │   ├── fnp.py ------------ discerns whether the given string is a valid path/file name
+│   │   ├── __init__.py ------- required by each module according to python docs
+│   │   ├── lexer.py ---------- analyzes arguments given to cp and sets them to a `namespace`
+│   │   └── parse.py ---------- scans the `namespace` and executes according to `namespace`s configured parameters
+│   └── main.py --------------- the main executable
+├── keymaps
+│   └── atom-python-run.json
+├── lib
+│   ├── atom-python-run.js ---- the module loaded and executed by atom
+│   └── terminal.js ----------- creates a default process call according to operating system
+├── LICENSE.md
+├── package.json
+└── README.md
 
-Mac OS X
-
-* Open `atom`
-* `Cmd + Alt + I`
-* Click the `console` tab
+4 directories, 12 files
+```
