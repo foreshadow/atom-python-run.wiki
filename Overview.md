@@ -51,17 +51,27 @@ Mac OS X and Linux
 An overview of the core directory structure for the `atom-python-run` package
 
 ```
+
+$ tree atom-python-run/
 atom-python-run - package name and directory
-    cp - the cp python module
-        cp - the cp source module
-            __init__.py -> required by each module according to python docs
-            fnp.py - file name pattern -> discerns whether the given string is a valid path/file name
-            lexer.py -> analyzes arguments given to cp and sets them to a `namespace`
-            parse.py -> scans the `namespace` and executes according to `namespace`s configured parameters
-        main.py
-    lib - the atom-python-run module
-        atom-python-run.js -> the main module
-        terminal.js -> creates a default process call according to operating system
+├── CHANGELOG.md
+├── cp ------------------------ the cp python module
+│   ├── cp -------------------- the cp source module
+│   │   ├── fnp.py ------------ discerns whether the given string is a valid path/file name
+│   │   ├── __init__.py ------- required by each module according to python docs
+│   │   ├── lexer.py ---------- analyzes arguments given to cp and sets them to a `namespace`
+│   │   └── parse.py ---------- scans the `namespace` and executes according to `namespace`s configured parameters
+│   └── main.py --------------- the main executable
+├── keymaps
+│   └── atom-python-run.json
+├── lib
+│   ├── atom-python-run.js ---- the module loaded and executed by atom
+│   └── terminal.js ----------- creates a default process call according to operating system
+├── LICENSE.md
+├── package.json
+└── README.md
+
+4 directories, 12 files
 ```
 
 ## Setting the directory to the package in the terminal window
