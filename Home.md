@@ -26,8 +26,6 @@
 
 [[How do I use cp?|how-do-i-use-cp]]
 
-[[An example on how to use cp|how-to-use-cp-by-example]]
-
 ## How does the terminal module work?
 
 [[What is terminal?|what-is-terminal]]
@@ -43,5 +41,3 @@
 [[How does atom-python-run work?|how-does-atom-python-run-work]]
 
 [[How do I use atom-python-run?|how-do-i-use-atom-python-run]]
-
-[[An example on how to use atom-python-run|how-to-use-atom-python-run-by-example]]
