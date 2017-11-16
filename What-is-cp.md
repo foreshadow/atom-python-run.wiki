@@ -8,7 +8,7 @@ We need a clear understanding of what's really going on here and why these modul
 
 `terminal` creates the parent process (the `shell`) and `cp` creates a child process (your script). When a command key such as `F5` or `F6` is pressed, it passes the command to `terminal`, which passes it to `cp`.
 
-`cp` is a way to control the process that it's running in. Optional flags are used to tell `cp` how to handle a system call before, during, and after the sub-process runs.
+`cp` is a way to control the process that it's running in. Optional flags are used to tell `cp` how to handle a system call before the sub-process runs.
 
 Because `cp` is a CLI tool, it's easier to understand how it works by using it as a CLI tool. Outside of this scope, I would highly suggest just doing it the normal way; to just make the call it self. 
 
@@ -40,28 +40,19 @@ Press [ENTER] to continue...
 We can always ask for help from `cp` to get a bit of information on whats going on.
 
 ```
-$ python main.py 
-Usage: main.py [-h] [-p] [-f [filename]] repl args [args...]
 $ python main.py -h
-main.py - handles arbitrary arguments to be executed.
+usage: main.py [-h] [-f FILE] [-p] repl args [args ...]
 
-Usage
------
-	main.py [-h] [-p] [-f [filename]] repl args [args...]
+Handles arbitrary arguments to be executed.
 
-Options
--------
-	-h	--help		prints this help text
-	-f	--file		pipes 'stdout' and 'stderr' to the given file
-	-p	--pause		prompt client for 'stdin'
+positional arguments:
+  repl                  the interpreter used to execute 'args'
+  args                  the arugments that are passed to 'repl'
 
-Parameters
-----------
-	repl		the repl used to execute 'script'
-	script			the file to be executed by 'repl'
-
-
-Example: main.py -p -f output.log python -i source.py
+optional arguments:
+  -h, --help            show this help message and exit
+  -f FILE, --file FILE  pipes 'stdout' and 'stderr' to the given file
+  -p, --pause           prompt client for 'stdin'
 ```
 
 For more information, see [[How does cp work?|how-does-cp-work]].
