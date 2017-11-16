@@ -136,20 +136,20 @@ An overview of the core directory structure for the `atom-python-run` package
 
 ```
 $ tree atom-python-run/
-atom-python-run - package name and directory
+atom-python-run/
 ├── CHANGELOG.md
-├── cp ------------------------ the cp python module
-│   ├── cp -------------------- the cp source module
-│   │   ├── fnp.py ------------ discerns whether the given string is a valid path/file name
-│   │   ├── __init__.py ------- required by each module according to python docs
-│   │   ├── lexer.py ---------- analyzes arguments given to cp and sets them to a `namespace`
-│   │   └── parse.py ---------- scans the `namespace` and executes according to `namespace`s configured parameters
-│   └── main.py --------------- the main executable
+├── cp
+│   ├── cp
+│   │   ├── __init__.py
+│   │   ├── parse.py
+│   │   └── utils.py
+│   └── main.py
 ├── keymaps
-│   └── atom-python-run.json
+│   └── atom-python-run.json
 ├── lib
-│   ├── atom-python-run.js ---- the module loaded and executed by atom
-│   └── terminal.js ----------- creates a default process call according to operating system
+│   ├── atom-python-run.js
+│   ├── terminal.js
+│   └── test.js
 ├── LICENSE.md
 ├── package.json
 └── README.md
