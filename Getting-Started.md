@@ -78,16 +78,16 @@ $ tree .
 ├── CHANGELOG.md
 ├── cp
 │   ├── cp
-│   │   ├── fnp.py
 │   │   ├── __init__.py
-│   │   ├── lexer.py
-│   │   └── parse.py
+│   │   ├── parse.py
+│   │   └── utils.py
 │   └── main.py
 ├── keymaps
 │   └── atom-python-run.json
 ├── lib
 │   ├── atom-python-run.js
-│   └── terminal.js
+│   ├── terminal.js
+│   └── test.js
 ├── LICENSE.md
 ├── package.json
 └── README.md
@@ -150,7 +150,8 @@ total 16K
 drwxrwxr-x 2 th3ros th3ros 4.0K Sep 30 02:32 cp/
 -rw-rw-r-- 1 th3ros th3ros 2.0K Sep 30 02:32 main.py
 $ python main.py 
-Usage: main.py [-h] [-p] [-f [filename]] repl args [args...]
+usage: main.py [-h] [-f FILE] [-p] repl args [args ...]
+main.py: error: the following arguments are required: repl, args
 ```
 
 I have a source file called `hello.py` that's source code looks like this. we can use that for testing out how `cp` works. It works with both python 2 and 3.
