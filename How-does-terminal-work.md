@@ -43,7 +43,7 @@ This is a special class and contains meta data used for a generic property calle
 
 ### Object
 
-```
+```javascript
 class Base {
     constructor(base, ...source){
         this.set(base, ...source)
@@ -78,7 +78,7 @@ class Base {
 
 Now that we have our `Base` defined, we can test it out in `node`. Open a CLI instance, go to the working directory where `terminal.js` is located, and start `nodejs`.
 
-```
+```javascript
 $ pwd
 /home/myUserName/.atom/packages/atom-python-run/lib
 $ node
@@ -97,7 +97,7 @@ Base { object: {} }
 
 It is literally what it looks like. Instead of repeating my code every where, I encapsulated the common operations within this class. I needed to be able to set objects and retrieve objects. These objects are stored as the generic property named object. 
 
-```
+```javascript
 > base.set({'shell':'gnome-terminal'})
 undefined
 > base.get()
@@ -109,7 +109,7 @@ undefined
 You can pass as many objects as necessary. It's important to note that if you modify a object, you need to copy it and 
 then append a new object to it; Otherwise it will be lost.
 
-```
+```javascript
 > base.set({'shell':'gnome-terminal'})
 undefined
 > base.get()
@@ -122,7 +122,7 @@ undefined
 
 In order to preserve the object, I did this instead.
 
-```
+```javascript
 > base.set(base.get(), {'option':['-x']})
 undefined
 > base.get()
@@ -131,7 +131,7 @@ undefined
 
 Obviously, I could have done something simpler like this.
 
-```
+```javascript
 > base.object.call = 'python'
 'python'
 > base.object
@@ -158,7 +158,7 @@ None
 
 ### Object
 
-```
+```javascript
 class LinuxSessionWrapper extends Base {
     constructor() {
         super();
@@ -239,7 +239,7 @@ The value yielded from the `shell` is then used to determine the option. These v
 
 ### Usage
 
-```
+```javascript
 $ node
 > 
 > terminal = require('./terminal')
@@ -274,7 +274,7 @@ This object is a blueprint for the `Shell` class. `MetaShell` is a special meta 
 
 ### Object
 
-```
+```javascript
 class MetaShell extends Base {
     constructor(base, ...source) {
         super();
@@ -325,7 +325,7 @@ class MetaShell extends Base {
 
 ### Usage
 
-```
+```javascript
 $ node
 > 
 > terminal = require('./terminal')
@@ -390,7 +390,7 @@ The `Shell` class creates a `Shell.object` according to its local environment. A
 
 ### Object
 
-```
+```javascript
 class Shell extends Base {
     constructor(path) {
         super();
@@ -442,7 +442,7 @@ class Shell extends Base {
 
 ### Usage
 
-```
+```javascript
 > terminal = require('./terminal')
 { Base: [Function: Base],
   LinuxSessionWrapper: [Function: LinuxSessionWrapper],
@@ -463,7 +463,7 @@ Shell {
 
 Notice here how we do NOT have to pass any parameters to the `terminal.Shell` call. Also note how the `path` parameter is optional as well. `script` has its own path value built-in. However, we can always change the path value.
 
-```
+```javascript
 > shell = new terminal.Shell('/some/path/to/some/executable')
 Shell {
   object: 
@@ -493,7 +493,7 @@ Automate the logging process while executing in Atom. Creates a `Log.object` to 
 
 ### Object
 
-```
+```javascript
 class Log extends Base {
     constructor(base, ...source) {
         super();
@@ -548,7 +548,7 @@ A Log call will require an object during instantiation with the following format
 * `cp`        A 'Boolean' value that determines a cli instance call
 * `meta`      The meta data to be passed to a cli instance call
 
-```
+```javascript
 > terminal = require('./terminal')
 { Base: [Function: Base],
   LinuxSessionWrapper: [Function: LinuxSessionWrapper],
@@ -608,7 +608,7 @@ This object is used by the `SpawnWrapper` object to log `spawn`s execution to At
 
 ### Object
 
-```
+```javascript
 class SpawnWrapper extends Base {
     constructor(base, ...source) {
         super();
@@ -691,7 +691,7 @@ class SpawnWrapper extends Base {
 
 ### Usage
 
-```
+```javascript
 > terminal = require('./terminal')
 { Base: [Function: Base],
   LinuxSessionWrapper: [Function: LinuxSessionWrapper],
@@ -726,7 +726,7 @@ The `tty()` method takes a single object called `model` which is a pseudo repres
 * `args`      An 'Array' of arguments to be executed by a cli instance
 * `options`   The 'options' object passed to 'child_process.spawn()'
 
-```
+```javascript
 > model = {
 ...     'log': true,
 ...     'cp': true,
@@ -744,7 +744,7 @@ The `tty()` method takes a single object called `model` which is a pseudo repres
 
 The object passed to this wrapper is the `Shell` object. The instance of the `Shell` object is used to determine the call that is made to the `child_process.spawn` method. Once a wrapper instance has been instantiated, the only method that should be called is the `tty()` method. `SpawnWrapper.tty()` will return the active `ChildProcess` object after execution.
 
-```
+```javascript
 > spawn.tty(model)
 platform: linux
 shell: gnome-terminal
@@ -775,7 +775,7 @@ When `shell` is created, it automatically determines the OS and creates an objec
 
 When `spawn` is created, it uses the `shell.object` to define the arguments that are passed to `child_process.spawn` when it is finally called. Before we call `spawn.tty`, we need to define a special object required by the method call.
 
-```
+```javascript
 > let object = {
     'log': true,
     'cp': true,
