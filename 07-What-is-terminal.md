@@ -47,4 +47,4 @@ Linux is a bit a more complicated and is a bit less determinate than either Wind
 
 In short, `terminal` figures out what OS it's running on, sets the default values unless instructed otherwise, and opens a local CLI to execute some type of Interpreter, REPL, Interactive Session, Binary, etc...
 
-For further details, take a look at the [[How does terminal work?|how-does-terminal-work]] section of this wiki.
+For further details, take a look at the [[How does terminal work?|08-how-does-terminal-work]] section of this wiki.
