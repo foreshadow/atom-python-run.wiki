@@ -13,7 +13,7 @@ When `spawn` is created, it uses the `shell.object` to define the arguments that
 
 Before we call `spawn.tty`, we need to define a special object required by the method call.
 
-```
+```javascript
 > let object = {
     'log': true,
     'cp': true,
@@ -44,7 +44,7 @@ If a relative path is required, you can pass the `__dirname` value to `Shell` wh
 
 The `path` value passed to a new `Shell` instance should ALWAYS be a `String` and NOT an `Object`.
 
-```
+```javascript
 > let pathToCp = __dirname + '/../cp/main.py';
 > let shell = new Shell(pathToCp);
 > let spawn = new SpawnWrapper(shell.object);
@@ -55,7 +55,7 @@ The `path` value passed to a new `Shell` instance should ALWAYS be a `String` an
 
 If you want to modify the properties, you can do so after the `SpawnWrapper` instance has been created.
 
-```
+```javascript
 > let pathToCp = __dirname + '/../cp/main.py';
 > let shell = new Shell(pathToCp);
 > let spawn = new SpawnWrapper(shell.object);
@@ -65,7 +65,7 @@ If you want to modify the properties, you can do so after the `SpawnWrapper` ins
 ```
 
 ## Example
-```
+```javascript
 'use strict';
 
 const terminal = require('./terminal');
