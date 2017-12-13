@@ -10,34 +10,38 @@
 
 * Always try to keep [clean code](https://github.com/ryanmcdermott/clean-code-javascript) in mind during development.
 
+## Readme
+
+[[00 Readme|00-readme]]
+
 ## Introduction
 
-[[Overview|overview]]
+[[01 Overview|01-overview]]
 
-[[Getting Started|getting-started]]
+[[02 Getting Started|02-getting-started]]
 
-[[Resources|resources]]
+[[03 Resources|03-resources]]
 
 ## How does the `cp` module work?
 
-[[What is cp?|what-is-cp]]
+[[04 What is cp?|04-what-is-cp]]
 
-[[How does cp work?|how-does-cp-work]]
+[[05 How does cp work?|05-how-does-cp-work]]
 
-[[How do I use cp?|how-do-i-use-cp]]
+[[06 How do I use cp?|06-how-do-i-use-cp]]
 
 ## How does the terminal module work?
 
-[[What is terminal?|what-is-terminal]]
+[[07 What is terminal?|07-what-is-terminal]]
 
-[[How does terminal work?|how-does-terminal-work]]
+[[08 How does terminal work?|08-how-does-terminal-work]]
 
-[[How do I use terminal?|how-do-i-use-terminal]]
+[[09 How do I use terminal?|09-how-do-i-use-terminal]]
 
 ## How does the atom-python-run module work?
 
-[[What is atom-python-run?|what-is-atom-python-run]]
+[[10 What is atom-python-run?|10-what-is-atom-python-run]]
 
-[[How does atom-python-run work?|how-does-atom-python-run-work]]
+[[11 How does atom-python-run work?|11-how-does-atom-python-run-work]]
 
-[[How do I use atom-python-run?|how-do-i-use-atom-python-run]]
+[[12 How do I use atom-python-run?|12-how-do-i-use-atom-python-run]]
