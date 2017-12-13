@@ -2,21 +2,21 @@
 
 ## terminal.js - Index
 
-[[0 - Introduction|how-does-terminal-work#introduction]]
+[[0 - Introduction|08-how-does-terminal-work#introduction]]
 
-[[1 - class Base|how-does-terminal-work#class-base]]
+[[1 - class Base|08-how-does-terminal-work#class-base]]
 
-[[2 - class LinuxSessionWrapper|how-does-terminal-work#class-linuxsessionwrapper]]
+[[2 - class LinuxSessionWrapper|08-how-does-terminal-work#class-linuxsessionwrapper]]
 
-[[3 - class MetaShell|how-does-terminal-work#class-metashell]]
+[[3 - class MetaShell|08-how-does-terminal-work#class-metashell]]
 
-[[4 - class Shell|how-does-terminal-work#class-shell]]
+[[4 - class Shell|08-how-does-terminal-work#class-shell]]
 
-[[5 - class Log|how-does-terminal-work#class-log]]
+[[5 - class Log|08-how-does-terminal-work#class-log]]
 
-[[6 - class SpawnWrapper|how-does-terminal-work#class-spawnwrapper]]
+[[6 - class SpawnWrapper|08-how-does-terminal-work#class-spawnwrapper]]
 
-[[7 - Summary|how-does-terminal-work#summary-5]]
+[[7 - Summary|08-how-does-terminal-work#summary-5]]
 
 ## Introduction
 
@@ -30,7 +30,7 @@ The whole point of this is to automate the process of creating the right type of
 
 I created classes based on functions that were grouped together by all working on the same object. Each object has a single function and outputs that object based on its input. The key to understanding how `terminal` works is to realize it has cascading side-effects. This will become clear later on. The easiest way to explain what terminal actually does is to just go through it and break it down.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## class Base
 
@@ -146,7 +146,7 @@ I did this because I wanted each of the classes to have one object as its input 
 
 Everything else is accessible of course; however, this is unnecessary since each object instance is taken care of by its constructor. All that's required it to retrieve the object and pass it to the next one without ever having to explicitly call it.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## class LinuxSessionWrapper
 
@@ -261,7 +261,7 @@ LinuxSessionWrapper { object: { shell: 'gnome-terminal', option: '-x' } }
 
 The only reason this object exists is to assist in determining the default `shell` and default execution `option` for that `shell`. There are no arguments passed to the `constructor` and the `constructor` takes care of the generic `object`s creation.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## class MetaShell
 
@@ -378,7 +378,7 @@ translates to
 
 The `meta.object` is used to construct meta objects through the use of a `Shell` object. We will cover what the `Shell` object does in detail next.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## class Shell
 
@@ -480,7 +480,7 @@ Shell {
 
 On it's own, it does nothing. However, it contains basic required information to spawn a CLI instance for any particular OS depending on the system it's executed in.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## class Log
 
@@ -595,7 +595,7 @@ It's important to note that at least one key/value pair is required to create a 
 
 This object is used by the `SpawnWrapper` object to log `spawn`s execution to Atoms `console.log`.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## class SpawnWrapper
 
@@ -761,7 +761,7 @@ ChildProcess { ...lots of stuff here... }
 child process exited with code 0
 ```
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
 
 ## Summary
 
@@ -798,4 +798,4 @@ Then call `spawn.tty` and pass the object defining the parameters to be passed t
 
 `spawn.tty` returns a `tty` object called `ChildProcess`.
 
-[[-> goto index|how-does-terminal-work#terminaljs---index]]
+[[-> goto index|08-how-does-terminal-work#terminaljs---index]]
