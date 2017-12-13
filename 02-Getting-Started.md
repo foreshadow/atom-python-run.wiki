@@ -172,4 +172,4 @@ hello, world!
 
 You're not going crazy. It did exactly what it was supposed to do.
 
-For more information, see [[What is cp?|what-is-cp]]
+For more information, see [[What is cp?|04-what-is-cp]]
