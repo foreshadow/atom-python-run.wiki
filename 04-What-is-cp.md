@@ -55,4 +55,4 @@ optional arguments:
   -p, --pause           prompt client for 'stdin'
 ```
 
-For more information, see [[How does cp work?|how-does-cp-work]].
+For more information, see [[How does cp work?|05-How-does-cp-work]].
