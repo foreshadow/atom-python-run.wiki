@@ -12,7 +12,7 @@ We need a clear understanding of what's really going on here and why these modul
 
 Because `cp` is a CLI tool, it's easier to understand how it works by using it as a CLI tool. Outside of this scope, I would highly suggest just doing it the normal way; to just make the call it self. 
 
-Continuing off from the [[Getting Started - Start with cp|getting-started#start-with-cp]] section. We can see that we would get the same result as this.
+Continuing off from the [[Getting Started - Start with cp|02-getting-started#start-with-cp]] section. We can see that we would get the same result as this.
 
 ```
 $ python ~/Documents/Python/hello.py
