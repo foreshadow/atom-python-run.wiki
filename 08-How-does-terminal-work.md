@@ -2,21 +2,14 @@
 
 ## terminal.js - Index
 
-[[0 - Introduction|08-how-does-terminal-work#introduction]]
-
-[[1 - class Base|08-how-does-terminal-work#class-base]]
-
-[[2 - class LinuxSessionWrapper|08-how-does-terminal-work#class-linuxsessionwrapper]]
-
-[[3 - class MetaShell|08-how-does-terminal-work#class-metashell]]
-
-[[4 - class Shell|08-how-does-terminal-work#class-shell]]
-
-[[5 - class Log|08-how-does-terminal-work#class-log]]
-
-[[6 - class SpawnWrapper|08-how-does-terminal-work#class-spawnwrapper]]
-
-[[7 - Summary|08-how-does-terminal-work#summary-5]]
+1. [[Introduction|08-how-does-terminal-work#introduction]]
+1. [[class Base|08-how-does-terminal-work#class-base]]
+1. [[class LinuxSessionWrapper|08-how-does-terminal-work#class-linuxsessionwrapper]]
+1. [[class MetaShell|08-how-does-terminal-work#class-metashell]]
+1. [[class Shell|08-how-does-terminal-work#class-shell]]
+1. [[class Log|08-how-does-terminal-work#class-log]]
+1. [[class SpawnWrapper|08-how-does-terminal-work#class-spawnwrapper]]
+1. [[Summary|08-how-does-terminal-work#summary-5]]
 
 ## Introduction
 
