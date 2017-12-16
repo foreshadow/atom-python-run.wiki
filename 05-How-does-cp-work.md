@@ -1,28 +1,18 @@
 # How does `cp` work?
 
-## cp - Index
+## Contents
 
-[[0 - Introduction|05-how-does-cp-work#introduction]]
-
-[[1 - utils.py|05-how-does-cp-work#utilspy]]
-
-[[2 - parse.py|05-how-does-cp-work#parsepy]]
-
-[[3 - class Base|05-how-does-cp-work#class-base]]
-
-[[4 - class Logpath|05-how-does-cp-work#class-logpath]]
-
-[[3 - class Clock|05-how-does-cp-work#class-clock]]
-
-[[3 - class Command|05-how-does-cp-work#class-command]]
-
-[[3 - class Call|05-how-does-cp-work#class-call]]
-
-[[5 - class Parser|05-how-does-cp-work#class-parser]]
-
-[[6 - main.py|05-how-does-cp-work#mainpy]]
-
-[[5 - Summary|05-how-does-cp-work#summary-5]]
+1. [[Introduction|05-how-does-cp-work#introduction]]
+1. [[utils.py|05-how-does-cp-work#utilspy]]
+1. [[parse.py|05-how-does-cp-work#parsepy]]
+1. [[class Base|05-how-does-cp-work#class-base]]
+1. [[class Logpath|05-how-does-cp-work#class-logpath]]
+1. [[class Clock|05-how-does-cp-work#class-clock]]
+1. [[class Command|05-how-does-cp-work#class-command]]
+1. [[class Call|05-how-does-cp-work#class-call]]
+1. [[class Parser|05-how-does-cp-work#class-parser]]
+1. [[main.py|05-how-does-cp-work#mainpy]]
+1. [[Summary|05-how-does-cp-work#summary-5]]
 
 ## Introduction
 
@@ -38,7 +28,7 @@ I do dive in to weeds on this one and this is all pretty basic stuff as it is. I
 
 Now, off to the weeds.
 
-[[-> goto index|05-how-does-cp-work#cp---index]]
+[[-> goto index|05-how-does-cp-work#contents]]
 
 ## utils.py
 
@@ -81,4 +71,4 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 That's really all this module does. It just clears the screen.
 
-[[-> goto index|05-how-does-cp-work#cp---index]]
+[[-> goto index|05-how-does-cp-work#contents]]
