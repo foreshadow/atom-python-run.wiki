@@ -1,8 +1,18 @@
 # How Do I Use atom-python-run?
 
 ## Contents
+1. [[Introduction|12-How-Do-I-Use-atom-python-run#introduction]]
+1. [[Pre-Install|12-How-Do-I-Use-atom-python-run#pre-install]]
+1. [[Post-Install|12-How-Do-I-Use-atom-python-run#post-install]]
+1. [[Settings|12-How-Do-I-Use-atom-python-run#atom-python-run-Settings-and-Atoms-console]]
+1. [[Hello World|12-How-Do-I-Use-atom-python-run#hello-world]]
+1. [[Cant save a buffer with no file|12-How-Do-I-Use-atom-python-run#Executing-an-empty-buffer]]
+1. [[Console Log|12-How-Do-I-Use-atom-python-run#console-log]]
+1. [[cp Log|12-How-Do-I-Use-atom-python-run#cp-log]]
+1. [[Console vs cp Log|12-How-Do-I-Use-atom-python-run#console-vs-cp-log]]
+1. [[Summary|12-How-Do-I-Use-atom-python-run#summary]]
 
-# Introduction
+## Introduction
 The package it self is actually fairly simple. If you are unfamiliar with how the Command Line Interface (CLI) works, it may be a bit tricky to set, navigate, and manipulate. 
 
 That's why I made this [Wiki](https://github.com/foreshadow/atom-python-run/wiki), [README](https://github.com/foreshadow/atom-python-run/wiki/00-Readme), and [Guide](https://github.com/foreshadow/atom-python-run/wiki/12-How-Do-I-Use-atom-python-run) to walk you through the basics. 
@@ -54,19 +64,19 @@ You can attempt to execute a buffer, but it will fail, and fail miserably. You s
 
 ![atom-python-run-no-file-error](https://i.imgur.com/l6nTXg5.png)
 
-## Utilizing Atom's Console Log
+## Console Log
 When a problem occurs, you'll want to refer to the logs. They are there to help you, and us (the devs), to isolate the problem that your experiencing.
 
 The first log is Atom's Console Log. You can toggle whether it is on or off in your settings. You can see the output in the console pane to the right.
 
 ![atom-python-run-settings-with-console-howto](https://i.imgur.com/tyexPmy.png)
 
-## Utilizing cp's Text Log
+## cp Log
 The second log is the `cp` log. This log is often confused with the `console.log`. They are different and log different pieces of information for different reasons. You can find the technical details in the wiki [here](https://github.com/foreshadow/atom-python-run/wiki/02-Getting-Started#cp-terminal-and-atom-python-run).
 
 ![atom-python-run-cp-log](https://i.imgur.com/MAuk3Ba.png)
 
-## Console vs CP Logs
+## Console vs CP Log
 Yes, they are different. One is temporarily written to atom's console. The other is written to a file on your local hard drive (or where ever you installed atom). You can tweak where these files are stored by manipulating the path in source code.
 
 ![atom-python-run-logging-diff](https://i.imgur.com/R0VfOnH.png)
