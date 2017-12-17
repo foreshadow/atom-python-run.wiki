@@ -16,15 +16,17 @@ As a developer there is only so much we can do to resolve or mitigate a particul
 ## Readme
 1. Make sure you **read** the [README.md](https://github.com/foreshadow/atom-python-run/blob/master/README.md); Esspecially the sections based on [Issues](https://github.com/foreshadow/atom-python-run#issues) and [Logs](https://github.com/foreshadow/atom-python-run#logs) before newing an issue.
 
-2. If you are unsure of anything, please refer to [Wiki](https://github.com/foreshadow/atom-python-run/wiki) first. I've put a lot of time and effort in to the documentation. #[RTFM](https://en.wikipedia.org/wiki/RTFM)
+1. Take a look at the basics so that you know [how to use atom-python-run](https://github.com/foreshadow/atom-python-run/wiki/12-How-Do-I-Use-atom-python-run) properly.
 
-3. A issue may not be replied to if _Logs_, _Error Messages_, and _Version_ details are missing. Reproduction steps are a big help in reproducing a specific case by case scenario.
+1. If you are unsure of anything, please refer to [Wiki](https://github.com/foreshadow/atom-python-run/wiki) first. I've put a lot of time and effort in to the documentation. #[RTFM](https://en.wikipedia.org/wiki/RTFM)
 
-4. A issue may remain unresolved and be eventually closed or merged with another resembling issue if you reply with little, or no detail, on how you handled your issue.
+1. A issue may not be replied to if _Logs_, _Error Messages_, and _Version_ details are missing. Reproduction steps are a big help in reproducing a specific case by case scenario.
 
-5. Re-open closed issues if the issue seems to be related to yours; even if it's old. Provide information based on your circumstances. Other people may be exepriencing a similar issue. Saying, "_Me too_", and, "_Same here_", doesn't help any one. Provide details!
+1. A issue may remain unresolved and be eventually closed or merged with another resembling issue if you reply with little, or no detail, on how you handled your issue.
 
-6. Ask any general (or specific) questions that you may have, [here](https://github.com/foreshadow/atom-python-run/issues/69), that may not neccessarily be an issue.
+1. Re-open closed issues if the issue seems to be related to yours; even if it's old. Provide information based on your circumstances. Other people may be exepriencing a similar issue. Saying, "_Me too_", and, "_Same here_", doesn't help any one. Provide details!
+
+1. Ask any general (or specific) questions that you may have, [here](https://github.com/foreshadow/atom-python-run/issues/69), that may not neccessarily be an issue.
 
 ## Releases
 Sometimes a new update breaks the experience which can be frustrating. You can always revert to an older version to remedy your current situation. You are not obligated in any way to use the lastest package.
@@ -33,15 +35,15 @@ Sometimes a new update breaks the experience which can be frustrating. You can a
 
 1. Remove the currently installed version of `atom-python-run`
 
-2. You can find release versions [here](https://github.com/foreshadow/atom-python-run/releases) as a compressed archive file.
+1. You can find release versions [here](https://github.com/foreshadow/atom-python-run/releases) as a compressed archive file.
 
-3. Select the archive version that you'd like to download by clicking on **zip** or **tar.gz**
+1. Select the archive version that you'd like to download by clicking on **zip** or **tar.gz**
 
-4. Decompress the archived repository. This will extract the `atom-python-run` package.
+1. Decompress the archived repository. This will extract the `atom-python-run` package.
 
-5. Move the directory to somewhere out of sight and out of mind. Make note of the directory that you place the package in. Documents is usually a good place.
+1. Move the directory to somewhere out of sight and out of mind. Make note of the directory that you place the package in. Documents is usually a good place.
 
-6. Open the command line (even if you don't know how to use it).
+1. Open the command line (even if you don't know how to use it).
 
 ### Windows
 `win + r` -> `cmd` -> `ok`
