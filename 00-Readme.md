@@ -18,7 +18,7 @@ As a developer there is only so much we can do to resolve or mitigate a particul
 
 1. Take a look at the basics so that you know [how to use atom-python-run](https://github.com/foreshadow/atom-python-run/wiki/12-How-Do-I-Use-atom-python-run) properly.
 
-1. If you are unsure of anything, please refer to [Wiki](https://github.com/foreshadow/atom-python-run/wiki) first. I've put a lot of time and effort in to the documentation. #[RTFM](https://en.wikipedia.org/wiki/RTFM)
+1. If you are unsure of anything, please refer to [Wiki](https://github.com/foreshadow/atom-python-run/wiki) first. I've put a lot of time and effort in to the documentation. [#RTFM](https://github.com/foreshadow/atom-python-run/wiki)
 
 1. A issue may not be replied to if _Logs_, _Error Messages_, and _Version_ details are missing. Reproduction steps are a big help in reproducing a specific case by case scenario.
 
