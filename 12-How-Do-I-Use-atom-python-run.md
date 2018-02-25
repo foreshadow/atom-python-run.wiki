@@ -4,12 +4,15 @@
 1. [[Introduction|12-How-Do-I-Use-atom-python-run#introduction]]
 1. [[Pre-Install|12-How-Do-I-Use-atom-python-run#pre-install]]
 1. [[Post-Install|12-How-Do-I-Use-atom-python-run#post-install]]
-1. [[Settings|12-How-Do-I-Use-atom-python-run#atom-python-run-Settings-and-Atoms-console]]
+1. [[Settings|12-How-Do-I-Use-atom-python-run#settings]]
 1. [[Hello World|12-How-Do-I-Use-atom-python-run#hello-world]]
 1. [[Cant save a buffer with no file|12-How-Do-I-Use-atom-python-run#Executing-an-empty-buffer]]
 1. [[Console Log|12-How-Do-I-Use-atom-python-run#console-log]]
 1. [[cp Log|12-How-Do-I-Use-atom-python-run#cp-log]]
-1. [[Console vs cp Log|12-How-Do-I-Use-atom-python-run#console-vs-cp-log]]
+1. [[Extension Filter|12-How-Do-I-Use-atom-python-run#extension-filter]]
+1. [[Commands|12-How-Do-I-Use-atom-python-run#commands]]
+1. [[Piping|12-How-Do-I-Use-atom-python-run#piping]]
+1. [[Alternative Shells|12-How-Do-I-Use-atom-python-run#alternative-shells]]
 1. [[Summary|12-How-Do-I-Use-atom-python-run#summary]]
 
 ## Introduction
@@ -32,14 +35,12 @@ After you have installed atom-python-run package in Atom, you can manipulate the
 
 ![atom-python-run-post-install](https://i.imgur.com/aErwduZ.png)
 
-## atom-python-run Settings and Atom's console
-Let's take a peek at the settings and atom's console first. To open atom's console, press `ctrl + alt + i` on windows or linux. In mac os x, it's `cmd + alt + i`. A panel to the right will now be displayed. We can click on the settings button to look at atom-python-run's settings too. We'll leave those for default for now. You can always change them later to suite your needs.
+## Settings
+You can change and manipulate how atom-python-run executes a script. This basically means that you can run any interpreter. We will use the default interpreter, python, in our examples. In the settings panel (`ctrl + ,`), you'll see quite a few options available. We'll go through each of them and explain what they do.
 
-![atom-python-run-settings-with-console](https://i.imgur.com/7I6NizC.png)
+![image-of-atom-python-run-in-atoms-settings](https://i.imgur.com/GJhwW2w.png)
 
-We can move the console to the bottom of the window or detach it all together. Sometimes I detach it so I can see more and get a bit of flexibility. There is no rule or guideline for this. It's just preference.
-
-![atom-python-run-settings-with-console](https://i.imgur.com/xnEAj5B.png)
+NOTE: Even though you can use other interpreters, you still need to have python installed. This package is dependent upon the python interpreter to work properly. I suppose you could always transpile to your chosen interpretered language; if you figure out how to get it to work using just nodejs, let us know!
 
 ## Hello-World
 Like all beginnings in the coding community, we can start off with a `hello, world` application.
@@ -60,26 +61,68 @@ print('Hello, World!')
 **NOTE**: Always use a `hello, world` application for testing atom-python-run. It will simplify everyone's life in the long run.
 
 ## Executing an empty buffer
-You can attempt to execute a buffer, but it will fail, and fail miserably. You should always _save your source code as a file first and then execute after_. Any changes made afterwards can be saved and executed simultaneously. atom-python-run will **always** attempt to save the file first **before** executing it. If not, you'll see something like this.
+You can attempt to execute a buffer, but it will fail, and fail miserably. 
+
+You should always _save your source code as a file first and then execute after_. Any changes made afterwards can be saved and executed simultaneously. 
 
 ![atom-python-run-no-file-error](https://i.imgur.com/l6nTXg5.png)
 
+atom-python-run will **always** attempt to save the file first **before** executing it. If not, you'll see something like this. So if you see a red bubble with the No File Error message, you'll know why.
+
+![atom-python-run-attempt-to-execute-empty-buffer-error-message](https://i.imgur.com/hHjdKbL.png)
+
 ## Console Log
+Let's take a peek at the `Console Log` first. First, we have to open Atom's **Console**. To do this, we just press `ctrl + alt + i` on Windows or Linux. In Mac OS X, it's `cmd + alt + i`. 
+
+A panel to the right will now be displayed. We can click on the settings button to look at atom-python-run's settings too. We'll leave those as the default for now. You can always change them later to suite your needs.
+
+![atom-python-run-settings-with-console](https://i.imgur.com/7I6NizC.png)
+
+We can move the console to the bottom of the window or detach it all together. Sometimes I detach it so I can see more and get a bit of flexibility. There is no rule or guideline for this. It's just preference.
+
+![atom-python-run-settings-with-console](https://i.imgur.com/xnEAj5B.png)
+
+What's important about the `Console Log` option is using it to debug atom-python-run's behavior. Sometimes you might set up some custom settings, all of a sudden it doesn't work as expected, and this is how you can figure out why... sometimes. It's not a catch all. Just a general overview of what's happening.
+
+![image-of-atom-python-run-console-log-option](https://i.imgur.com/cp2wUSP.png)
+
+![image-of-atom-python-run-console-log-output-full](https://i.imgur.com/XPg05A5.png)
+
 When a problem occurs, you'll want to refer to the logs. They are there to help you, and us (the devs), to isolate the problem that your experiencing.
 
-The first log is Atom's Console Log. You can toggle whether it is on or off in your settings. You can see the output in the console pane to the right.
+You can see the output in the console pane to the right.
 
 ![atom-python-run-settings-with-console-howto](https://i.imgur.com/tyexPmy.png)
 
+**NOTE**: You can toggle whether this setting is On or Off in your settings. Turning it **Off** can improve execution speed of the package during development.
+
 ## cp Log
-The second log is the `cp` log. This log is often confused with the `console.log`. They are different and log different pieces of information for different reasons. You can find the technical details in the wiki [here](https://github.com/foreshadow/atom-python-run/wiki/02-Getting-Started#cp-terminal-and-atom-python-run).
+
+The `cp Log` is typically used to debug why your program may not be executing properly. There is a thin layer where `nodejs` passes off control to the `cp` process that is created. If Atom manages to create a `cp` process, a log is created keeping track of how your program was executed.
+
+The `cp` log is often confused with the `console.log`. It's important to realize that they are different and log different pieces of information for different reasons. You can find the technical details in the wiki [here](https://github.com/foreshadow/atom-python-run/wiki/02-Getting-Started#cp-terminal-and-atom-python-run).
 
 ![atom-python-run-cp-log](https://i.imgur.com/MAuk3Ba.png)
 
-## Console vs CP Log
-Yes, they are different. One is temporarily written to atom's console. The other is written to a file on your local hard drive (or where ever you installed atom). You can tweak where these files are stored by manipulating the path in source code.
+`Console Log` is *temporarily written* to Atom's Console. The `cp Log` is **written to a file** on your local hard drive (or where ever you installed atom). You can tweak where these files are stored by manipulating the path in source code.
 
 ![atom-python-run-logging-diff](https://i.imgur.com/R0VfOnH.png)
 
+**NOTE**: `cp` will always generate a log if it can. There is **no option** to toggle this On or Off.
+
+## Extension Filter
+
+## Commands
+
+## Piping
+
+## Alternative Shells
+
 ## Summary
-You can do much more with atom-python-run! You can take a look at the [settings](https://github.com/foreshadow/atom-python-run#settings) section of the [README.md](https://github.com/foreshadow/atom-python-run/wiki/00-Readme) for more information. If you'd like more technical detail, feel free to poke around the [wiki](https://github.com/foreshadow/atom-python-run/wiki). The [wiki](https://github.com/foreshadow/atom-python-run/wiki) is under constant construction, so feel free to add to it, improve it, or fix it so that it's current and relevant to the repo.
+You can do much more with atom-python-run! 
+
+* You can take a look at the [settings](https://github.com/foreshadow/atom-python-run#settings) section of the [README.md](https://github.com/foreshadow/atom-python-run/wiki/00-Readme) for a brief overview. 
+
+* If you'd like more technical detail, feel free to poke around the [wiki](https://github.com/foreshadow/atom-python-run/wiki). 
+
+* The [wiki](https://github.com/foreshadow/atom-python-run/wiki) is under constant construction, so feel free to add to it, improve it, or fix it so that it's current and relevant to the repo.
