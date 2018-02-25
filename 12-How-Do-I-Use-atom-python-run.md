@@ -6,7 +6,7 @@
 1. [[Post-Install|12-How-Do-I-Use-atom-python-run#post-install]]
 1. [[Settings|12-How-Do-I-Use-atom-python-run#settings]]
 1. [[Hello World|12-How-Do-I-Use-atom-python-run#hello-world]]
-1. [[Cant save a buffer with no file|12-How-Do-I-Use-atom-python-run#Executing-an-empty-buffer]]
+1. [[Cant save a buffer with no file|12-How-Do-I-Use-atom-python-run#executing-an-empty-buffer]]
 1. [[Console Log|12-How-Do-I-Use-atom-python-run#console-log]]
 1. [[cp Log|12-How-Do-I-Use-atom-python-run#cp-log]]
 1. [[Extension Filter|12-How-Do-I-Use-atom-python-run#extension-filter]]
