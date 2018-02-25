@@ -174,11 +174,32 @@ This is very much intentional by design. In order to have true arbitrary executi
 **WARNING**: You should NEVER run Atom as admin/root. Running any `nodejs` component as `root` without understanding what's happening is **ALWAYS** dangerous. Of course, you shouldn't be running your text editor as admin! That's what editors like `vim` are for! If you were to run a command such as `rm -rf /`... it would be catastrophic.
 
 ### Interactive Mode
-The last thing I'd like to cover is Interactive Mode. Some interpreters include this so you can run your script and drop your self right in to the interpreter it self. This allows you to play around with small snippets and test functions (for larger projects, you should use some type of `unittest` utility).
+Some interpreters include an Interactive Mode so you can run your script and drop your self right in to the interpreter it self. This allows you to play around with small snippets and test functions (for larger projects, you should use some type of `unittest` utility).
 
 I usually untick the `Pause` option here since the Window will be kept open and active by the prompts. For python, it would look like this.
 
 ![atom-python-run-command-interactive-mode](https://i.imgur.com/MHdxGLo.png)
+
+### Arguments (aka Positional Parameters)
+The last thing I'd like to cover are feeding your program arguments. Since Command Fields operate almost the same as a CLI would, it makes intuitive sense that we should be able to pass arguments as well. The good news is that you can!
+
+Let's say we have a python program called **greet-args.py**.
+
+```python
+from __future__ import print_function
+from sys import argv
+if __name__ == '__main__':
+    for arg in argv:
+        print('arg:', arg)
+```
+
+All we have to do is modify one of our Command Fields to reflect the fact that our program takes in arguments.
+
+![atom-python-run-command-positional-params](https://i.imgur.com/gg7u9Fj.png)
+
+We should then get the expected results.
+
+![atom-python-run-command-positional-params-execution](https://i.imgur.com/0JqY0rq.png)
 
 ## Piping
 
