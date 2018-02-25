@@ -114,6 +114,72 @@ The `cp` log is often confused with the `console.log`. It's important to realize
 
 ## Commands
 
+### The Basics
+
+The following will give you a cursory overview if you're unfamiliar with the CLI (Command Line Interface) because Commands operate with the same fundemental ideas. 
+
+Commands are basically how you execute your programs. So it's important to know how to manipulate the variety of ways you can execute actions.
+
+![atom-python-run-commands-structure](https://i.imgur.com/e3iUVfL.png)
+
+In Settings->atom-python-run->Settings, there are 2 command fields. F5 Command is field 1 and F6 Command is field 2. Each Command Field has a it's own Pause option.
+
+![atom-python-run-default-command](https://i.imgur.com/xbzmHau.png)
+
+You can choose to `Pause` the shell after your program has finished executing. Text is typically display at the end of the output indicating the results.
+
+![atom-python-run-pause-output-dialog](https://i.imgur.com/qo3boG6.png)
+
+What makes the Command Field so special are the interesting things you can ask it to do. Let's follow an example to showcase what I mean by this. Suppose the following code is a **hello.py** file.
+
+```python
+from __future__ import print_function
+print('Goodbye cruel world!')
+```
+
+Now suppose these are our current settings while attempting to **execute** the *hello.py* file.
+
+![atom-python-run-command-echo-hello-world](https://i.imgur.com/x0NvyRr.png)
+
+When you execute, you'll see that you get `Hello, World` instead of `Goodbye cruel world!` in standard output. You should also notice a smaller execution time (depending on your system).
+
+What's happened here? What socercy is this!? The thing is that you're not actually executing your source code when you press the **F5** key to execute. You're executing the command that is mapped to that key instead.
+
+In this scenario, we mapped the command `echo "Hello, World!"` to the F5 Command. The F5 Command is mapped to the **F5** key as well. So when you hit the **F5** key, you execute the command `echo "Hello, World"` instead of the intended file *hello.py*.
+
+### Running Different Interpreters
+
+**NOTE**: In order to call different python binary versions, they must be named accordingly, and they must be set in the PATH environment variable! If the PATH environment variable is not set, your system won't know where python is, and will fail to execute. This includes any other interpreter you may wish to execute.
+
+Now that we understand how atom-python-run executes Commands, we can tweak it a bit in our favor. Let's keep things simple. Let's say I have python 2 and python 3 installed. By default, my system uses python3, but I have a python2 program that I want to execute. Well, that's easy. We can just modify it to call python2 specifically instead.
+
+Let's say we have a python source file called **hello2.py**.
+
+```python
+print "Hello, World!"
+```
+
+If we tried to execute this and our global default was python3, then we would get an error during execution. Instead, we can tell atom-python-run that there is another version of python by specifying it explicitly.
+
+![atom-python-run-command-basic-alt-call](https://i.imgur.com/kvfavWc.png)
+
+Now we can execute *hello2.py* just fine without any errors.
+
+**NOTE**: If you are editing a javascript, ruby, or some other source file and wish to run it with atom-python-run, just change it to the appropriate interpreter instead. Assuming node is installed and set within the PATH variable, it should run as expected. Just realize that you will still need the python interpreter to execute.
+
+![atom-python-run-command-calling-alt-interpreter](https://i.imgur.com/7ODU41z.png)
+
+This is very much intentional by design. In order to have true arbitrary execution, you have to be able to execute anything. It's also important to realize that you are making a System Call when ever you execute. So heed caution.
+
+**WARNING**: You should NEVER run Atom as admin/root. Running any `nodejs` component as `root` without understanding what's happening is **ALWAYS** dangerous. Of course, you shouldn't be running your text editor as admin! That's what editors like `vim` are for! If you were to run a command such as `rm -rf /`... it would be catastrophic.
+
+### Interactive Mode
+The last thing I'd like to cover is Interactive Mode. Some interpreters include this so you can run your script and drop your self right in to the interpreter it self. This allows you to play around with small snippets and test functions (for larger projects, you should use some type of `unittest` utility).
+
+I usually untick the `Pause` option here since the Window will be kept open and active by the prompts. For python, it would look like this.
+
+![atom-python-run-command-interactive-mode](https://i.imgur.com/MHdxGLo.png)
+
 ## Piping
 
 ## Alternative Shells
