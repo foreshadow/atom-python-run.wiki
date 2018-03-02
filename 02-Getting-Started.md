@@ -11,7 +11,7 @@ _For Windows_: You can always use `explorer` and then `right click` to open the 
 
 Navigate to your development path and clone `atom-python-run` using `git`.
 
-```
+```bash
 $ pwd
 /home/th3ros/Documents/Github
 $ git clone https://github.com/foreshadow/atom-python-run.git
@@ -34,14 +34,14 @@ drwxrwxr-x 2 th3ros th3ros 4096 Sep 30 02:32 lib
 
 If you do, remove it first.
 
-```
+```bash
 $ apm uninstall atom-python-run
 Uninstalling atom-python-run ✓
 ```
 
 If you do NOT have it installed, the next step is to link it to `atom`.
 
-```
+```bash
 $ pwd
 /home/th3ros/Documents/Github/atom-python-run
 $ apm link
@@ -63,7 +63,7 @@ It's best to learn about this package from the ground up. It makes it easier to 
 
 The following is a mapped tree structure of the package.
 
-```
+```bash
 $ ll
 total 56K
 -rw-rw-r-- 1 th3ros th3ros 1.3K Sep 30 02:32 CHANGELOG.md
@@ -101,7 +101,7 @@ The next step is to create a branch for testing purposes. That way we can play w
 
 For development, we only really care about the `lib` and `cp` directories. That's where the core source files reside.
 
-```
+```bash
 $ git status
 On branch master
 Your branch is up-to-date with 'origin/master'.
@@ -121,7 +121,7 @@ Now the real fun begins. Don't be afraid to break the code. Tweak it, play with 
 
 I like the directory that I'm working in to be the actual current working directory. So I always work as closely to that directory as possible to minimize issues and typing.
 
-```
+```bash
 $ pwd
 /home/th3ros/Documents/Github/atom-python-run
 $ ls -l
@@ -144,7 +144,7 @@ drwxrwxr-x 2 th3ros th3ros 4096 Sep 30 02:32 cp
 
 First, before we do anything, we can play around with `cp` to see how it works.
 
-```
+```bash
 $ ll
 total 16K
 drwxrwxr-x 2 th3ros th3ros 4.0K Sep 30 02:32 cp/
@@ -157,15 +157,14 @@ main.py: error: the following arguments are required: repl, args
 I have a source file called `hello.py` that's source code looks like this. we can use that for testing out how `cp` works. It works with both python 2 and 3.
 
 `hello.py`
-```
+```python
 from __future__ import print_function
-
 print("hello, world!")
 ```
 
 Then we execute it using `cp`
 
-```
+```bash
 $ python main.py python ~/Documents/Python/hello.py 
 hello, world!
 ```
