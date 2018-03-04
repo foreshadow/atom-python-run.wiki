@@ -204,6 +204,17 @@ We should then get the expected results.
 ## Piping
 
 ## Alternative Shells
+atom-ptython-run will default to your Operating Systems default Shell when the Terminal field is empty. You can use other shells if the system default doesn't suite you as a convenience.
+
+![atom-python-run-default-terminal-with-empty-field](https://i.imgur.com/3j0kA54.png)
+
+You can use an alternative shell by specifying it's `name` and `execution option` as a list.
+
+![atom-python-run-alternative-terminal-terminator](https://i.imgur.com/E11OtCw.png)
+
+atom-python-run will be able to use any shell as long as it is available via the `PATH` environment variable.
+
+![atom-python-run-alternative-terminal-xterm](https://i.imgur.com/IXNQKlP.png)
 
 ## Summary
 You can do much more with atom-python-run! 
