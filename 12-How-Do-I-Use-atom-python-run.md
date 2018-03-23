@@ -24,8 +24,13 @@ This guide is less of a how-to and more of a visual reference than anything else
 
 ## Pre-Install
 
-1. _install_ **python** (2 and 3 are both supported) 
-1. make sure to add it to the `PATH` environment variable during installation. Theres usually a small checkbox that let's you mark this as an option. 
+1. _install_ **python** (2 and 3 are both supported)
+    * [python2](https://docs.python.org/2/using/windows.html) [**Windows**]
+    * [python3](https://docs.python.org/3/using/windows.html) [**Windows**]
+1. make sure to add it to the `PATH` environment variable during installation. Theres usually a small checkbox that let's you mark this as an option. If, for some reason, you did not check off the PATH option when installing, there are some guides online that can walk you through this. 
+    * [SuperUser](https://superuser.com/a/143121/245473) [**Windows**]
+    * [StackOverflow](https://stackoverflow.com/a/6318188/3159377) [**Windows**]
+    * [PythonCentral.io](https://www.pythoncentral.io/add-python-to-path-python-is-not-recognized-as-an-internal-or-external-command/) [**Windows**]
 1. use **Atom** to install **atom-python-run**. `ctrl + ,` will open up the **Settings** panel.
 
 ![atom-python-run-pre-install](https://i.imgur.com/CJFRh8d.png)
