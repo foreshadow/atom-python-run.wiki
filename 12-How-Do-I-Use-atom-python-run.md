@@ -77,7 +77,18 @@ atom-python-run will **always** attempt to save the file first **before** execut
 ![atom-python-run-attempt-to-execute-empty-buffer-error-message](https://i.imgur.com/hHjdKbL.png)
 
 ## Console Log
-Let's take a peek at the `Console Log` first. First, we have to open Atom's **Console**. To do this, we just press `ctrl + alt + i` on Windows or Linux. In Mac OS X, it's `cmd + alt + i`. 
+
+Let's take a peek at the `Console Log` first. 
+
+First, we have to open Atom's **Console**.
+
+- How to access Atoms Console Log
+  - Windows/Linux
+    - Ctrl + Shift + I
+  - Mac OS X
+    - Cmd + Alt + I
+  - Click on the `console` tab
+  - Copy and paste the console output along with your post.
 
 A panel to the right will now be displayed. We can click on the settings button to look at atom-python-run's settings too. We'll leave those as the default for now. You can always change them later to suite your needs.
 
@@ -104,6 +115,18 @@ You can see the output in the console pane to the right.
 ## cp Log
 
 The `cp Log` is typically used to debug why your program may not be executing properly. There is a thin layer where `nodejs` passes off control to the `cp` process that is created. If Atom manages to create a `cp` process, a log is created keeping track of how your program was executed.
+
+- How to access `cp`'s built-in log
+  - Windows
+    1. Open file explorer
+    2. Click the location bar (where the file path usually is)
+    3. Type in `%userprofile%\.atom\packages\atom-python-run`
+    4. Locate, Open, and Copy the contents of the cp.log file along with your post.
+  - Mac OS X/Linux
+    1. Open a terminal window.
+    2. `$ cat ~/.atom/packages/atom-python-run/cp.log`
+    3. Copy and paste the contents along with your post.
+  - NOTE: If the `cp.log` file is missing, empty, or inaccurate, please note that this was case in your post.
 
 The `cp` log is often confused with the `console.log`. It's important to realize that they are different and log different pieces of information for different reasons. You can find the technical details in the wiki [here](https://github.com/foreshadow/atom-python-run/wiki/02-Getting-Started#cp-terminal-and-atom-python-run).
 
