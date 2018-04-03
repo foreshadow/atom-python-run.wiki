@@ -117,6 +117,10 @@ The `cp` log is often confused with the `console.log`. It's important to realize
 
 ## Extension Filter
 
+- Extension filter
+  - Accepts all file extensions by default (empty value), you can change it into `.py`
+    - or an array `.py, .js, .something-else`
+
 ## Commands
 
 ### The Basics
@@ -207,6 +211,13 @@ We should then get the expected results.
 ![atom-python-run-command-positional-params-execution](https://i.imgur.com/0JqY0rq.png)
 
 ## Piping
+
+- Pipe to File
+  - Redirect standard output to a file instead of the screen
+    - Name the path and file to write to
+      - `/some/file/path/to/my-programs-output.txt`
+    - Create the file in the current working directory by omitting a path
+      - `my-programs-output.txt`
 
 ## Alternative Shells
 atom-ptython-run will default to your Operating Systems default Shell when the Terminal field is empty. You can use other shells if the system default doesn't suite you as a convenience.
