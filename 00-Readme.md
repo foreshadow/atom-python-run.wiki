@@ -1,8 +1,16 @@
 # Contents
-- [[Overview|00-readme#overview]]
 - [[Readme|00-readme#readme]]
+- [[Overview|00-readme#overview]]
+- [[Issues|00-readme#issues]]
 - [[Releases|00-readme#releases]]
 - [[Contributions|00-readme#contributions]]
+
+## Readme
+1. **READ ALL OF THIS README**
+
+1. [README.md](https://github.com/foreshadow/atom-python-run/blob/master/README.md)
+
+1. [USER GUIDE](https://github.com/foreshadow/atom-python-run/wiki/12-How-Do-I-Use-atom-python-run)
 
 ## Overview
 A lot of users typically experience similar issues. Sometimes as users we fail to report specific details that could help developers and other users as well. It's not fully the users fault since they are unaware of those details. 
@@ -13,20 +21,15 @@ In certain situations, especially as a developer using development tools, this f
 
 As a developer there is only so much we can do to resolve or mitigate a particular issue. I hope to resolve those problems by addressing them here.
 
-## Readme
-1. Make sure you **read** the [README.md](https://github.com/foreshadow/atom-python-run/blob/master/README.md); Esspecially the sections based on [Issues](https://github.com/foreshadow/atom-python-run#issues) and [Logs](https://github.com/foreshadow/atom-python-run#logs) before newing an issue.
 
-1. Take a look at the basics so that you know [how to use atom-python-run](https://github.com/foreshadow/atom-python-run/wiki/12-How-Do-I-Use-atom-python-run) properly.
-
-1. If you are unsure of anything, please refer to [Wiki](https://github.com/foreshadow/atom-python-run/wiki) first. I've put a lot of time and effort in to the documentation. [#RTFM](https://github.com/foreshadow/atom-python-run/wiki)
-
-1. A issue may not be replied to if _Logs_, _Error Messages_, and _Version_ details are missing. Reproduction steps are a big help in reproducing a specific case by case scenario.
+## Issues
+1. A issue may **not** be replied to if **Logs**, **Error Messages**, and **Version** details are missing. Reproduction steps are a big help in reproducing a specific case by case scenario.
 
 1. A issue may remain unresolved and be eventually closed or merged with another resembling issue if you reply with little, or no detail, on how you handled your issue.
 
-1. Re-open closed issues if the issue seems to be related to yours; even if it's old. Provide information based on your circumstances. Other people may be exepriencing a similar issue. Saying, "_Me too_", and, "_Same here_", doesn't help any one. Provide details!
+1. Re-open closed issues if the issue seems to be related to yours; even if it's old. Provide information based on your circumstances. Other people may be experiencing a similar issue. Saying, "_Me too_", and, "_Same here_", doesn't help any one. Provide details!
 
-1. Ask any general (or specific) questions that you may have, [here](https://github.com/foreshadow/atom-python-run/issues/69), that may not neccessarily be an issue.
+1. New an issue if you have any questions and or suggestions.
 
 ## Releases
 Sometimes a new update breaks the experience which can be frustrating. You can always revert to an older version to remedy your current situation. You are not obligated in any way to use the lastest package.
